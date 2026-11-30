@@ -1,0 +1,786 @@
+<!doctype html>
+<html lang="es" data-season="autumn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Temporada de fiestas · Spanish 3000</title>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f6ede0; --surface: #fffcf5; --ink: #2f2119; --muted: #6b5143;
+  --line: #d6bca5; --heading: #74321f; --accent: #94512a;
+  --wash: #f7e8d8; --callout: #61401d; --callout-bg: #f6ead1;
+  --banner: #53281b; --banner-edge: #8b442b; --gold: #f2c47c;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #241914; --surface: #30221c; --ink: #fbefe3; --muted: #e0c5b1;
+  --line: #85634f; --heading: #ffd6ad; --accent: #f5b581;
+  --wash: #422a20; --callout: #ffe0a2; --callout-bg: #473520;
+}
+:root[data-season="christmas"] {
+  --bg: #edf3ef; --surface: #fffdf8; --ink: #20372d; --muted: #4b6257;
+  --line: #b3c9be; --heading: #164737; --accent: #a12e43;
+  --wash: #f8e9eb; --callout: #17533e; --callout-bg: #e5f0e8;
+  --banner: #133d32; --banner-edge: #1d5947; --gold: #f8d690;
+}
+:root[data-season="christmas"][data-theme="dark"] {
+  --bg: #12241e; --surface: #192e27; --ink: #f8f4ed; --muted: #c5dbce;
+  --line: #69897a; --heading: #c7efd8; --accent: #ffaebb;
+  --wash: #40272d; --callout: #dcf8e8; --callout-bg: #223f34;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: clamp(1.04rem, .94rem + .3vw, 1.25rem)/1.5 system-ui, sans-serif;
+}
+header {
+  color: white;
+  background: linear-gradient(110deg, var(--banner), var(--banner-edge));
+  border-bottom: 4px solid var(--gold);
+}
+:root[data-season="christmas"] header {
+  border-image: repeating-linear-gradient(115deg, #ae334b 0 13px, #fff8e8 13px 26px) 1;
+}
+.head-inner, main, footer { width: min(100%, 1080px); margin-inline: auto; padding-inline: clamp(14px, 4vw, 38px); }
+.head-inner { padding-block: 12px 16px; }
+.top, .toolbar, .controls, .timer, .slide-nav, footer { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.top, footer { justify-content: space-between; }
+.course { color: #fff3dc; font-size: .76rem; font-weight: 700; letter-spacing: .085em; margin: 0; }
+h1, h2 { font-family: Georgia, serif; line-height: 1.1; }
+h1 { font-size: clamp(1.65rem, 4.2vw, 2.65rem); margin: .12em 0 0; }
+h2 { color: var(--heading); font-size: clamp(1.7rem, 4.6vw, 3.05rem); margin: 0 0 .45em; text-wrap: balance; }
+h3 { font-size: 1.12em; line-height: 1.2; margin: 1em 0 .35em; }
+p { margin: .45em 0 .85em; }
+ol { padding-left: 1.45em; }
+li + li { margin-top: .45em; }
+main { padding-block: 16px 10px; }
+section {
+  padding: clamp(16px, 4vw, 37px);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--accent);
+  border-radius: 15px;
+  background: var(--surface);
+  box-shadow: 0 6px 18px #20140c0b;
+}
+section + section:not([hidden]) { margin-top: 12px; }
+.slide-nav { margin-bottom: 12px; flex-wrap: nowrap; }
+.slide-nav select { flex: 1; min-width: 0; }
+#slide-position, [data-count] { color: var(--muted); font-size: .82rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+button, select {
+  min-height: 42px;
+  padding: 5px 11px;
+  background: var(--surface);
+  color: var(--heading);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font: inherit;
+}
+button, select, summary { cursor: pointer; }
+button:disabled { opacity: .5; cursor: default; }
+.toolbar button { background: transparent; color: white; min-height: 34px; padding: 0 9px; border-color: #fff9; }
+.toolbar button:focus-visible { outline-color: white; }
+.lead { font-size: 1.2em; font-weight: 650; color: var(--callout); }
+details { margin: 9px 0; border: 1px solid var(--line); border-radius: 8px; }
+summary { color: var(--heading); padding: 8px 11px; font-weight: 650; }
+.detail { padding: 0 11px 9px; }
+.detail p:last-child { margin-bottom: 0; }
+dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 205px), 1fr)); gap: 12px 18px; margin: 0; }
+.grammar-forms { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+dt { font-weight: 650; }
+dd { color: var(--muted); margin: 0; font-size: .93em; }
+.cards { background: var(--wash); padding: 14px 17px; border-radius: 10px; margin-block: 12px; }
+.cards h3 { margin-top: 0; }
+.prompt { font-size: 1.16em; }
+.controls { justify-content: space-between; margin-top: 12px; }
+aside { padding: 10px 14px; margin-top: 14px; border-left: 4px solid var(--accent); background: var(--callout-bg); }
+aside p:last-child { margin-bottom: 0; }
+#cierre p:first-of-type { color: var(--heading); max-width: 26ch; font: 700 clamp(1.5rem, 4vw, 2.6rem)/1.18 Georgia, serif; }
+footer { font-size: .8rem; color: var(--muted); padding-block: 7px 18px; }
+.timer { font-size: .95em; }
+.timer output { font-variant-numeric: tabular-nums; min-width: 3em; font-weight: 700; }
+#timer-message:not(:empty) { flex-basis: 100%; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+h2:focus-visible, article h3:focus-visible { outline-offset: 5px; }
+.sr-only, .skip:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.skip:focus { position: absolute; top: 5px; left: 8px; background: var(--surface); color: var(--ink); padding: 8px; z-index: 1; }
+#language[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: var(--banner); }
+.language-icon { display: inline-block; position: relative; width: 1em; height: 1em; border: 1.5px solid currentColor; border-radius: 50%; vertical-align: -.1em; }
+.language-icon::before, .language-icon::after { content: ""; position: absolute; }
+.language-icon::before { inset: -1.5px 23%; border: 1px solid currentColor; border-radius: 50%; }
+.language-icon::after { inset: 50% 0 auto; border-top: 1px solid currentColor; }
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido" data-en="Skip to content">Ir al contenido</a>
+<header><div class="head-inner"><div class="top">
+<p class="course">SPANISH 3000 PROFICIENCY DEVELOPMENT</p>
+<div class="toolbar">
+<button type="button" id="language" aria-label="Instrucciones en inglés" aria-pressed="false" title="Show instructions in English" hidden><span class="language-icon" aria-hidden="true"></span></button>
+<button type="button" id="theme" aria-label="Modo oscuro" data-en-aria-label="Dark mode" title="Cambiar tema" data-en-title="Switch color theme" aria-pressed="false"><span aria-hidden="true">◐</span></button>
+<button type="button" id="fullscreen" aria-label="Pantalla completa" data-en-aria-label="Full screen" title="Pantalla completa" data-en-title="Full screen" aria-pressed="false"><span aria-hidden="true">⛶</span></button>
+</div></div>
+<h1>Temporada de fiestas</h1>
+</div></header>
+<main id="contenido" tabindex="-1">
+<nav class="slide-nav" aria-label="Diapositivas" data-en-aria-label="Slides" hidden>
+  <button type="button" id="previous-slide" aria-label="Diapositiva anterior" data-en-aria-label="Previous slide">←</button>
+  <label for="slide-menu" class="sr-only" data-en="Jump to a slide">Ir a una diapositiva</label>
+  <select id="slide-menu"><option value="cena" data-en="Thanksgiving dinner">La cena de Acción de Gracias</option>
+<option value="salva" data-en="Save the dinner">Salva la cena</option>
+<option value="conversacion" data-en="Conversation 3">Conversación 3</option>
+<option value="gramatica" data-en="Grammar review">Repaso de gramática</option>
+<option value="presupuesto" data-en="Christmas on a budget">Una Navidad con presupuesto</option>
+<option value="chat" data-en="The holiday group chat">El chat de las fiestas</option>
+<option value="otra-navidad" data-en="The Christmas that went differently">La Navidad que salió de otra manera</option>
+<option value="carrusel" data-en="4/3/2 conversation">Conversación 4/3/2</option>
+<option value="cierre" data-en="End-of-semester reflection">Para cerrar el semestre</option></select>
+  <span id="slide-position" aria-hidden="true"></span>
+  <button type="button" id="next-slide" aria-label="Diapositiva siguiente" data-en-aria-label="Next slide">→</button>
+</nav>
+<section id="cena" aria-labelledby="cena-title" data-season="autumn"><h2 id="cena-title" tabindex="-1" data-en="Thanksgiving dinner">La cena de Acción de Gracias</h2>
+<p class="lead">¿Qué comiste durante el descanso? ¿Quién preparó la comida? ¿Qué sobró?</p>
+<p data-en="Tell your partner what happened at a real or made-up meal. Ask them for one more detail.">Cuenta lo que pasó en una comida real o inventada. Pídele a tu pareja un detalle más.</p>
+<details>
+<summary data-en="Vocabulary with English glosses">Vocabulario con ayuda en inglés</summary>
+<div class="detail">
+<dl>
+<div>
+<dt>el relleno</dt>
+<dd lang="en">stuffing</dd>
+</div>
+<div>
+<dt>la guarnición</dt>
+<dd lang="en">side dish</dd>
+</div>
+<div>
+<dt>las sobras</dt>
+<dd lang="en">leftovers</dd>
+</div>
+<div>
+<dt>llevar algo para compartir</dt>
+<dd lang="en">bring something to share</dd>
+</div>
+<div>
+<dt>quedarse sin</dt>
+<dd lang="en">run out of</dd>
+</div>
+<div>
+<dt>salvar la cena</dt>
+<dd lang="en">save dinner</dd>
+</div>
+<div>
+<dt>el pavo</dt>
+<dd lang="en">turkey</dd>
+</div>
+<div>
+<dt>el puré de papas</dt>
+<dd lang="en">mashed potatoes</dd>
+</div>
+<div>
+<dt>el pastel de calabaza</dt>
+<dd lang="en">pumpkin pie</dd>
+</div>
+</dl>
+</div>
+</details>
+<details>
+<summary data-en="Listen to and compare the examples">Escucha y compara los modelos</summary>
+<div class="detail">
+<p>
+<strong data-en="What happened">Lo que pasó</strong>
+<br>Comimos pavo con relleno y guardamos las sobras.</p>
+<p>
+<strong data-en="A reaction">Una reacción</strong>
+<br>Me alegra que todos hayan traído algo para compartir.</p>
+</div>
+</details>
+</section>
+<section id="salva" aria-labelledby="salva-title" data-season="autumn"><h2 id="salva-title" tabindex="-1" data-en="Save the dinner">Salva la cena</h2>
+<details>
+<summary data-en="Examples to compare">Modelos para comparar</summary>
+<div class="detail">
+<p>
+<strong data-en="An imagined situation">Una situación imaginada</strong>
+<br>Si nos quedáramos sin pavo, pediríamos pizza.</p>
+<p>
+<strong data-en="A different outcome">Un desenlace distinto</strong>
+<br>Si nos hubiéramos quedado sin pavo, habríamos pedido pizza.</p>
+</div>
+</details>
+<p data-en="Agree on a solution with your partner. Explain what you would do if it happened and what you would have done if it had happened at that dinner. Reveal the extra detail and react to it.">Acuerda una solución con tu pareja. Explica qué harías si pasara y qué habrías hecho si hubiera pasado en esa cena. Abre el detalle y reacciona.</p>
+<div class="cards" data-cards>
+<article>
+<h3 tabindex="-1">No queda pavo</h3>
+<p class="prompt">Quedan guarniciones y todavía falta gente por llegar.</p>
+<details>
+<summary data-en="One more detail">Un detalle más</summary>
+<div class="detail">
+<p>Una persona se ofrece a traer algo. ¿Qué le pides?</p>
+</div>
+</details>
+</article>
+<article hidden>
+<h3 tabindex="-1">Se rompe el horno</h3>
+<p class="prompt">La comida ya está preparada, pero el horno deja de funcionar.</p>
+<details>
+<summary data-en="One more detail">Un detalle más</summary>
+<div class="detail">
+<p>La vecina ofrece su horno, pero solo durante veinte minutos.</p>
+</div>
+</details>
+</article>
+<article hidden>
+<h3 tabindex="-1">Llegan más invitados</h3>
+<p class="prompt">Llegan cuatro personas más y ya casi no quedan guarniciones.</p>
+<details>
+<summary data-en="One more detail">Un detalle más</summary>
+<div class="detail">
+<p>Una de las personas ha traído otra guarnición. <span data-en="React to what they did.">Reacciona a lo que ha hecho.</span></p>
+</div>
+</details>
+</article>
+<div class="controls">
+<button type="button" data-step="-1" data-en="Previous card">Anterior</button>
+<span data-count role="status">
+</span>
+<button type="button" data-step="1" data-en="Next card">Siguiente</button>
+</div>
+</div>
+<details>
+<summary data-en="Wrap-up">Para cerrar</summary>
+<div class="detail">
+<p data-en="Imagine the oven breaks. Say what you would do in that situation. Then say what you would have done if it had broken during your dinner.">Imagina que el horno se rompe. Di qué harías en esa situación. Luego di qué habrías hecho si se hubiera roto durante tu cena.</p>
+</div>
+</details>
+</section>
+<section id="conversacion" aria-labelledby="conversacion-title" data-season="autumn"><h2 id="conversacion-title" tabindex="-1" data-en="Conversation 3">Conversación 3</h2>
+<p class="lead">¿Qué aprendiste de tu compañero de conversación?</p>
+<ol>
+<li data-en="Share something you learned about the person you spoke with.">Cuenta algo que aprendiste de la persona con quien hablaste.</li>
+<li data-en="Share an expression you heard or used. When would you use it again?">Comparte una expresión que oíste o usaste. ¿Cuándo la volverías a usar?</li>
+<li><span data-en="Ask a follow-up question. You can ask">Haz una pregunta de seguimiento. Puedes preguntar</span>: «¿Qué te llamó la atención?» o «¿Puedes darme un ejemplo?»</li>
+</ol>
+<p data-en="If you still need to complete the conversation, listen, write down an expression, and ask a question.">Si todavía te falta la conversación, escucha, apunta una expresión y haz una pregunta.</p>
+<p><span data-en="Start with">Empieza con</span> «Me llamó la atención que…» o «Una expresión que oí fue…».</p>
+<aside>
+<strong data-en="TalkAbroad · Conversation 3">TalkAbroad · Conversación 3</strong>
+<p data-en="Complete the conversation by Tuesday, December 1. Bring one detail you learned and one expression you heard or used.">Completa la conversación para el martes 1 de diciembre. Trae un detalle que aprendiste y una expresión que oíste o usaste.</p>
+</aside>
+</section>
+<section id="gramatica" aria-labelledby="gramatica-title" data-season="autumn"><h2 id="gramatica-title" tabindex="-1" data-en="Grammar review">Repaso de gramática</h2>
+<p class="lead" data-en="Complete the sentence aloud with your partner. Then reveal the answer and explain what the verb form expresses.">Completa la frase en voz alta con tu pareja. Luego abre la respuesta y explica qué indica la forma verbal.</p>
+<details>
+<summary data-en="Review the forms and examples">Consultar las formas y los ejemplos</summary>
+<div class="detail">
+<dl class="grammar-forms">
+<div>
+<dt data-en="An open possibility">Una posibilidad abierta</dt>
+<dd><span data-en="si + present indicative → simple future">si + presente de indicativo → futuro</span><br>
+<em>Si llegan más invitados, pondremos otra mesa.</em>
+</dd>
+</div>
+<div>
+<dt data-en="An imagined situation">Una situación imaginada</dt>
+<dd><span data-en="si + imperfect subjunctive → simple conditional">si + imperfecto de subjuntivo → condicional</span><br>
+<em>Si llegaran más invitados, pondríamos otra mesa.</em>
+</dd>
+</div>
+<div>
+<dt data-en="An alternative outcome in the past">Un pasado distinto</dt>
+<dd><span data-en="si + pluperfect subjunctive → conditional perfect">si + pluscuamperfecto de subjuntivo → condicional compuesto</span><br>
+<em>Si hubieran llegado más invitados, habríamos puesto otra mesa.</em>
+</dd>
+</div>
+<div>
+<dt data-en="A reaction to something that has already happened">Una reacción a algo que ya pasó</dt>
+<dd><span data-en="present perfect subjunctive · haya(n) + past participle">presente perfecto de subjuntivo: haya(n) + participio</span><br>
+<em>Me alegra que hayan traído postre.</em>
+</dd>
+</div>
+<div>
+<dt data-en="A wish about a past event">Un deseo sobre un hecho pasado</dt>
+<dd><span data-en="pluperfect subjunctive · hubiera(n) or hubiese(n) + past participle">pluscuamperfecto de subjuntivo: hubiera(n) o hubiese(n) + participio</span><br>
+<em>Ojalá nos hubieran avisado antes.</em>
+</dd>
+</div>
+</dl>
+</div>
+</details>
+<div class="cards" data-cards>
+<article>
+<h3 tabindex="-1" data-en="More guests might still arrive.">Todavía pueden llegar más invitados.</h3>
+<p class="prompt">Si llegan más invitados, __________ (poner, nosotros) otra mesa.</p>
+<details>
+<summary data-en="Reveal a model answer">Ver una respuesta</summary>
+<div class="detail">
+<p>Si llegan más invitados, <strong>pondremos</strong> otra mesa.</p>
+</div>
+</details>
+</article>
+<article hidden>
+<h3 tabindex="-1" data-en="Imagine you have more space.">Imagina que tienes más espacio.</h3>
+<p class="prompt">Si __________ (tener, tú) más espacio, invitarías a más gente.</p>
+<details>
+<summary data-en="Reveal a model answer">Ver una respuesta</summary>
+<div class="detail">
+<p>Si <strong>tuvieras</strong> (o <strong>tuvieses</strong>) más espacio, invitarías a más gente.</p>
+</div>
+</details>
+</article>
+<article hidden>
+<h3 tabindex="-1" data-en="They didn’t let you know yesterday, and dinner started as planned.">Ayer no avisaron y la cena empezó a la hora prevista.</h3>
+<p class="prompt">Si nos __________ (avisar, ellos), __________ (retrasar, nosotros) la cena.</p>
+<details>
+<summary data-en="Reveal a model answer">Ver una respuesta</summary>
+<div class="detail">
+<p>Si nos <strong>hubieran avisado</strong> (o <strong>hubiesen avisado</strong>), <strong>habríamos retrasado</strong> la cena.</p>
+</div>
+</details>
+</article>
+<article hidden>
+<h3 tabindex="-1" data-en="Your guests already brought dessert.">Tus invitados ya trajeron postre.</h3>
+<p class="prompt">Me alegra que __________ (traer, ellos) postre.</p>
+<details>
+<summary data-en="Reveal a model answer">Ver una respuesta</summary>
+<div class="detail">
+<p>Me alegra que <strong>hayan traído</strong> postre.</p>
+</div>
+</details>
+</article>
+<article hidden>
+<h3 tabindex="-1" data-en="The guests didn’t let you know they would be late.">Los invitados no avisaron que llegarían tarde.</h3>
+<p class="prompt">Ojalá nos __________ (avisar, ellos) antes.</p>
+<details>
+<summary data-en="Reveal a model answer">Ver una respuesta</summary>
+<div class="detail">
+<p>Ojalá nos <strong>hubieran avisado</strong> (o <strong>hubiesen avisado</strong>) antes.</p>
+</div>
+</details>
+</article>
+<div class="controls">
+<button type="button" data-step="-1" data-en="Previous card">Anterior</button>
+<span data-count role="status">
+</span>
+<button type="button" data-step="1" data-en="Next card">Siguiente</button>
+</div>
+</div>
+</section>
+<section id="presupuesto" aria-labelledby="presupuesto-title" data-season="christmas"><h2 id="presupuesto-title" tabindex="-1" data-en="Christmas on a budget">Una Navidad con presupuesto</h2>
+<p class="lead">Tienes 60 dólares para cuatro personas. ¿Qué priorizas para Nochebuena? ¿La cena, los regalos o los adornos del árbol?</p>
+<details>
+<summary data-en="Vocabulary with English glosses">Vocabulario con ayuda en inglés</summary>
+<div class="detail">
+<dl>
+<div>
+<dt>el intercambio de regalos</dt>
+<dd lang="en">gift exchange</dd>
+</div>
+<div>
+<dt>el tope de gasto</dt>
+<dd lang="en">spending cap</dd>
+</div>
+<div>
+<dt>envolver un regalo</dt>
+<dd lang="en">wrap a gift</dd>
+</div>
+<div>
+<dt>hacer el pedido</dt>
+<dd lang="en">place the order</dd>
+</div>
+<div>
+<dt>repartir los gastos</dt>
+<dd lang="en">split the costs</dd>
+</div>
+<div>
+<dt>ponerse de acuerdo</dt>
+<dd lang="en">reach an agreement</dd>
+</div>
+<div>
+<dt>la Nochebuena</dt>
+<dd lang="en">Christmas Eve</dd>
+</div>
+<div>
+<dt>los adornos</dt>
+<dd lang="en">decorations</dd>
+</div>
+</dl>
+</div>
+</details>
+<details>
+<summary data-en="Listen to and compare the examples">Escucha y compara los modelos</summary>
+<div class="detail">
+<p>
+<strong data-en="A possibility">Una posibilidad</strong>
+<br>Si nos alcanza, compraremos un regalo para cada persona.</p>
+<p>
+<strong data-en="An imaginary budget">Un presupuesto imaginario</strong>
+<br>Si tuviéramos más dinero, compraríamos regalos para todos.</p>
+<p>
+<strong data-en="A suggestion">Una propuesta</strong>
+<br>Te propongo que repartamos los gastos.</p>
+<p>
+<strong data-en="A plan that depends on something else">Un plan pendiente</strong>
+<br>Haremos el pedido en cuanto todos confirmen.</p>
+</div>
+</details>
+<p data-en="Agree on a budget with your partner. Decide how you’ll split the costs and when you’ll place the order.">Acuerda un presupuesto con tu pareja. Decide cómo repartirán los gastos y cuándo harán el pedido.</p>
+</section>
+<section id="chat" aria-labelledby="chat-title" data-season="christmas"><h2 id="chat-title" tabindex="-1" data-en="The holiday group chat">El chat de las fiestas</h2>
+<p data-en="Respond in Spanish before revealing the Spanish version. Suggest a possible plan and an imagined alternative. Reveal the new detail and adjust your plan.">Responde en español antes de abrir la versión en español. Propón un plan posible y una alternativa imaginada. Abre el nuevo detalle y ajusta el plan.</p>
+<div class="cards" data-cards>
+<article>
+<h3 tabindex="-1" lang="en">Christmas Eve on a budget</h3>
+<p lang="en" class="prompt">You have $60 for four people on Christmas Eve. Decide what to spend on dinner, tree decorations, or gifts.</p>
+<details>
+<summary data-en="Reveal the Spanish version">Ver la versión en español</summary>
+<div class="detail">
+<p>Tienes 60 dólares para cuatro personas en Nochebuena. Decide cuánto gastar en la cena, los adornos del árbol o los regalos.</p>
+</div>
+</details>
+<details>
+<summary data-en="One more detail">Un detalle más</summary>
+<div class="detail">
+<p>Ahora solo tienes 40 dólares. ¿Qué cambiarías?</p>
+</div>
+</details>
+</article>
+<article hidden>
+<h3 tabindex="-1" lang="en">The ten-dollar gift</h3>
+<p lang="en" class="prompt">The Christmas gift exchange limit is ten dollars. You receive two-hundred-dollar headphones. What would you do?</p>
+<details>
+<summary data-en="Reveal the Spanish version">Ver la versión en español</summary>
+<div class="detail">
+<p>El tope del intercambio navideño es de diez dólares. Recibes unos auriculares de doscientos dólares. ¿Qué harías?</p>
+</div>
+</details>
+<details>
+<summary data-en="One more detail">Un detalle más</summary>
+<div class="detail">
+<p>En el chat dicen que alguien se equivocó al envolver el regalo. ¿Qué le dirías?</p>
+</div>
+</details>
+</article>
+<article hidden>
+<h3 tabindex="-1" lang="en">A last-minute change</h3>
+<p lang="en" class="prompt">You have planned Christmas dinner for six. Two more people might come, and one guest cannot eat what you ordered.</p>
+<details>
+<summary data-en="Reveal the Spanish version">Ver la versión en español</summary>
+<div class="detail">
+<p>Has planeado una cena navideña para seis. Puede que vengan dos personas más y que alguien no pueda comer lo que has pedido.</p>
+</div>
+</details>
+<details>
+<summary data-en="One more detail">Un detalle más</summary>
+<div class="detail">
+<p>La tienda cierra pronto. ¿Qué harás si todavía no confirman?</p>
+</div>
+</details>
+</article>
+<div class="controls">
+<button type="button" data-step="-1" data-en="Previous card">Anterior</button>
+<span data-count role="status">
+</span>
+<button type="button" data-step="1" data-en="Next card">Siguiente</button>
+</div>
+</div>
+<details>
+<summary data-en="Wrap-up">Para cerrar</summary>
+<div class="detail">
+<p data-en="With a $30 spending cap, say what you’ll do if it’s enough and what you would do if you had more.">Con un tope de 30 dólares, di qué harás si el dinero te alcanza y qué harías si tuvieras más.</p>
+</div>
+</details>
+</section>
+<section id="otra-navidad" aria-labelledby="otra-navidad-title" data-season="christmas"><h2 id="otra-navidad-title" tabindex="-1" data-en="The Christmas that went differently">La Navidad que salió de otra manera</h2>
+<p class="lead">Se fue la luz en plena cena. ¿Cómo salvarías la noche?</p>
+<details>
+<summary data-en="Vocabulary with English glosses">Vocabulario con ayuda en inglés</summary>
+<div class="detail">
+<dl>
+<div>
+<dt>el apagón</dt>
+<dd lang="en">power outage</dd>
+</div>
+<div>
+<dt>el retraso</dt>
+<dd lang="en">delay</dd>
+</div>
+<div>
+<dt>avisar con tiempo</dt>
+<dd lang="en">give advance notice</dd>
+</div>
+<div>
+<dt>cambiar de planes a última hora</dt>
+<dd lang="en">change plans at the last minute</dd>
+</div>
+<div>
+<dt>tener un plan de reserva</dt>
+<dd lang="en">have a backup plan</dd>
+</div>
+<div>
+<dt>salir mejor de lo esperado</dt>
+<dd lang="en">turn out better than expected</dd>
+</div>
+</dl>
+</div>
+</details>
+<details>
+<summary data-en="Listen to and compare the examples">Escucha y compara los modelos</summary>
+<div class="detail">
+<p>
+<strong data-en="A reaction in the present">Una reacción ahora</strong>
+<br>Me alegra que todos hayan llegado bien.</p>
+<p>
+<strong data-en="A wish about the past">Un deseo sobre el pasado</strong>
+<br>Me habría gustado que nos hubieran avisado del retraso.</p>
+<p>
+<strong data-en="What would have changed">Lo que habría cambiado</strong>
+<br>Si nos hubieran avisado, habríamos cambiado la hora de la cena.</p>
+<p>
+<strong data-en="Next time">La próxima vez</strong>
+<br>Si hay otro retraso, llamaremos antes de salir.</p>
+</div>
+</details>
+<h3 data-en="Individual review">Repaso individual</h3>
+<p data-en="Complete the four sentences on paper or in your notebook. Then compare your answers in class.">Completa las cuatro frases en papel o en tu cuaderno. Luego compara tus respuestas en clase.</p>
+<ol>
+<li>Me alegra que todos __________ (llegar) bien. <span data-en="Use the present perfect subjunctive.">Usa el presente perfecto del subjuntivo.</span></li>
+<li>No nos avisaron. Ojalá nos __________ (avisar) antes. <span data-en="Express a wish about that past event.">Expresa un deseo sobre ese hecho pasado.</span></li>
+<li>Si __________ (tener, nosotros) más espacio, invitaríamos a más gente. <span data-en="Imagine a different dinner.">Imagina una cena distinta.</span></li>
+<li>Si nos __________ (avisar, ellos) a tiempo, nosotros __________ (cambiar) la hora. <span data-en="Imagine a different outcome for the dinner that already took place.">Imagina otro desenlace de la cena que ya pasó.</span></li>
+</ol>
+</section>
+<section id="carrusel" aria-labelledby="carrusel-title" data-season="christmas"><h2 id="carrusel-title" tabindex="-1" data-en="4/3/2 conversation">Conversación 4/3/2</h2>
+<p data-en="Choose a card and prepare a real or made-up Christmas story. Make notes on what happened, how you reacted, what would have changed with a different decision, and what you’ll do next time.">Elige una tarjeta y prepara una historia navideña real o inventada. Apunta qué pasó, cómo reaccionaste, qué habría cambiado con una decisión distinta y qué harás la próxima vez.</p>
+<div class="cards" data-cards>
+<article>
+<h3 tabindex="-1">Un regalo atrasado</h3>
+<p class="prompt">El regalo no llegó a tiempo, pero alguien improvisó una sorpresa.</p>
+<details>
+<summary data-en="Follow-up question">Pregunta de seguimiento</summary>
+<div class="detail">
+<p>¿Qué habría pasado si el regalo hubiera llegado a tiempo?</p>
+</div>
+</details>
+</article>
+<article hidden>
+<h3 tabindex="-1">Un apagón en plena cena</h3>
+<p class="prompt">Se fue la luz justo cuando todos se sentaron a cenar.</p>
+<details>
+<summary data-en="Follow-up question">Pregunta de seguimiento</summary>
+<div class="detail">
+<p>¿Cómo terminó la noche? ¿Qué harás si vuelve a pasar?</p>
+</div>
+</details>
+</article>
+<article hidden>
+<h3 tabindex="-1">Un viaje cancelado</h3>
+<p class="prompt">Alguien se quedó en casa por el mal tiempo y cambió sus planes.</p>
+<details>
+<summary data-en="Follow-up question">Pregunta de seguimiento</summary>
+<div class="detail">
+<p>¿Qué te habría gustado que hiciera? ¿Qué habrías hecho tú?</p>
+</div>
+</details>
+</article>
+<article hidden>
+<h3 tabindex="-1">Una sorpresa agradable</h3>
+<p class="prompt">Algo salió mejor de lo esperado en una celebración real o inventada.</p>
+<details>
+<summary data-en="Follow-up question">Pregunta de seguimiento</summary>
+<div class="detail">
+<p><span data-en="React to what happened and change one detail.">Reacciona a lo que pasó y cambia un detalle.</span> ¿Qué habría pasado entonces?</p>
+</div>
+</details>
+</article>
+<div class="controls">
+<button type="button" data-step="-1" data-en="Previous card">Anterior</button>
+<span data-count role="status">
+</span>
+<button type="button" data-step="1" data-en="Next card">Siguiente</button>
+</div>
+</div>
+<p data-en="Tell the same story to three people. You have four minutes per turn in round one, three in round two, and two in round three. Leave time for a question from the listener.">Cuenta la misma historia a tres personas. Tienes cuatro minutos por turno en la primera ronda, tres en la segunda y dos en la tercera. Al escuchar, deja tiempo para una pregunta.</p>
+<div class="timer">
+<label for="round" data-en="Time per person">Tiempo por persona</label> <select id="round">
+<option value="4" data-en="4 minutes">4 minutos</option>
+<option value="3" data-en="3 minutes">3 minutos</option>
+<option value="2" data-en="2 minutes">2 minutos</option>
+</select> <output id="clock" aria-live="off">4:00</output> <button type="button" id="start">Iniciar</button> <button type="button" id="reset" data-en="Reset">Reiniciar</button>
+<span id="timer-message" role="status">
+</span>
+</div>
+</section>
+<section id="cierre" aria-labelledby="cierre-title" data-season="christmas"><h2 id="cierre-title" tabindex="-1" data-en="End-of-semester reflection">Para cerrar el semestre</h2>
+<p>¿Qué puedes hacer ahora en español que te costaba al principio del semestre?</p>
+<p data-en="Tell your partner. If you’d like, share an example with the class.">Cuéntaselo a tu pareja. Si quieres, comparte un ejemplo con la clase.</p>
+</section>
+</main>
+<footer><span>Weber State University · Spanish 3000</span><span>Dr. Rama</span></footer>
+<script>
+let englishInstructions = false;
+const updateCardCounts = [];
+const instructionText = (spanish, english) => englishInstructions ? english : spanish;
+const slides = [...document.querySelectorAll('main > section')];
+const slideNav = document.querySelector('.slide-nav');
+const slideMenu = document.getElementById('slide-menu');
+const previousSlide = document.getElementById('previous-slide');
+const nextSlide = document.getElementById('next-slide');
+const slidePosition = document.getElementById('slide-position');
+let activeSlide = 0;
+
+function showSlide(index, focusHeading = false) {
+  if (index < 0 || index >= slides.length) return;
+
+  activeSlide = index;
+  const slide = slides[index];
+  slides.forEach((item, position) => { item.hidden = index !== position; });
+  document.documentElement.dataset.season = slide.dataset.season;
+  slideMenu.value = slide.id;
+  slidePosition.textContent = (index + 1) + ' / ' + slides.length;
+  previousSlide.disabled = index === 0;
+  nextSlide.disabled = index === slides.length - 1;
+
+  if (focusHeading) {
+    slide.querySelector('h2').focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }
+}
+
+slideMenu.addEventListener('change', () => showSlide(slideMenu.selectedIndex, true));
+previousSlide.addEventListener('click', () => showSlide(activeSlide - 1, true));
+nextSlide.addEventListener('click', () => showSlide(activeSlide + 1, true));
+document.addEventListener('keydown', event => {
+  if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey ||
+      event.shiftKey || event.target.closest('input, select, textarea, [contenteditable]')) return;
+  const direction = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+  if (direction) {
+    event.preventDefault();
+    showSlide(activeSlide + direction, true);
+  }
+});
+slideNav.hidden = false;
+showSlide(0);
+
+document.querySelectorAll('[data-cards]').forEach(deck => {
+  const cards = [...deck.querySelectorAll('article')];
+  const previous = deck.querySelector('[data-step="-1"]');
+  const next = deck.querySelector('[data-step="1"]');
+  const count = deck.querySelector('[data-count]');
+  let position = 0;
+  function updateCount() {
+    count.lang = instructionText('es', 'en');
+    count.textContent = instructionText('Tarjeta', 'Card') + ' ' + (position + 1) +
+      instructionText(' de ', ' of ') + cards.length;
+  }
+  updateCardCounts.push(updateCount);
+  function render(moveFocus) {
+    cards.forEach((card, index) => { card.hidden = index !== position; });
+    previous.disabled = position === 0;
+    next.disabled = position === cards.length - 1;
+    updateCount();
+    if (moveFocus) cards[position].querySelector('h3').focus();
+  }
+  previous.addEventListener('click', () => { position -= 1; render(true); });
+  next.addEventListener('click', () => { position += 1; render(true); });
+  render(false);
+});
+const theme = document.getElementById('theme');
+function setTheme(dark) {
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  theme.setAttribute('aria-pressed', String(dark));
+}
+setTheme(window.matchMedia('(prefers-color-scheme: dark)').matches);
+theme.addEventListener('click', () => setTheme(theme.getAttribute('aria-pressed') === 'false'));
+const fullscreen = document.getElementById('fullscreen');
+fullscreen.hidden = !document.fullscreenEnabled;
+fullscreen.addEventListener('click', async () => {
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen();
+    else await document.documentElement.requestFullscreen();
+  } catch {
+    fullscreen.hidden = true;
+  }
+});
+document.addEventListener('fullscreenchange', () => fullscreen.setAttribute('aria-pressed', String(Boolean(document.fullscreenElement))));
+const round = document.getElementById('round');
+const clock = document.getElementById('clock');
+const start = document.getElementById('start');
+const message = document.getElementById('timer-message');
+let remaining = 240;
+let deadline = 0;
+let ticker = null;
+function displayTime() {
+  clock.textContent = Math.floor(remaining / 60) + ':' + String(remaining % 60).padStart(2, '0');
+}
+function updateTimerLabels() {
+  start.lang = message.lang = instructionText('es', 'en');
+  start.textContent = ticker === null ? instructionText('Iniciar', 'Start') : instructionText('Pausar', 'Pause');
+  const status = remaining ? '' : instructionText('Se acabó el tiempo. Cambia de turno.', 'Time’s up. Switch turns.');
+  if (message.textContent !== status) message.textContent = status;
+}
+function pause() {
+  clearInterval(ticker);
+  ticker = null;
+  updateTimerLabels();
+}
+function reset() {
+  remaining = Number(round.value) * 60;
+  pause();
+  displayTime();
+}
+function tick() {
+  remaining = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+  displayTime();
+  if (!remaining) {
+    pause();
+  }
+}
+start.addEventListener('click', () => {
+  if (ticker !== null) {
+    tick();
+    pause();
+    return;
+  }
+  if (!remaining) reset();
+  deadline = Date.now() + remaining * 1000;
+  ticker = setInterval(tick, 200);
+  updateTimerLabels();
+});
+round.addEventListener('change', reset);
+document.getElementById('reset').addEventListener('click', reset);
+reset();
+
+const language = document.getElementById('language');
+const localizedText = [...document.querySelectorAll('[data-en]')].map(node => ({
+  node, spanish: node.textContent, english: node.dataset.en
+}));
+const localizedAttributes = ['aria-label', 'title'].flatMap(attribute =>
+  [...document.querySelectorAll('[data-en-' + attribute + ']')].map(node => ({
+    node, attribute, spanish: node.getAttribute(attribute), english: node.getAttribute('data-en-' + attribute)
+  }))
+);
+
+language.addEventListener('click', () => {
+  englishInstructions = !englishInstructions;
+  const lang = instructionText('es', 'en');
+  localizedText.forEach(({node, spanish, english}) => {
+    node.textContent = instructionText(spanish, english);
+    node.lang = lang;
+  });
+  localizedAttributes.forEach(({node, attribute, spanish, english}) => {
+    node.setAttribute(attribute, instructionText(spanish, english));
+    node.lang = lang;
+  });
+  language.setAttribute('aria-pressed', String(englishInstructions));
+  language.title = instructionText('Show instructions in English', 'Ver instrucciones en español');
+  updateCardCounts.forEach(update => update());
+  updateTimerLabels();
+});
+language.hidden = false;
+</script>
+</body>
+</html>
