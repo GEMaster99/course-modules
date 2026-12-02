@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>SPAN 3000 | Repaso del examen final</title>
+  <meta name="description" content="Repaso interactivo de la Unidad 3 con una pregunta por diapositiva, explicaciones y problemas equivalentes.">
+  <style>
+    :root {
+      --purple: #492365;
+      --purple-2: #6b3b82;
+      --rust: #8c2f12;
+      --cream: #faf6ef;
+      --paper: #ffffff;
+      --ink: #241f27;
+      --muted: #6c6472;
+      --line: #ded5e5;
+      --soft: #f4f0f7;
+      --good: #17633e;
+      --shadow: 0 18px 54px rgba(57, 31, 72, .14);
+    }
+    html[data-theme="dark"] {
+      --paper: #17131b;
+      --ink: #f7f2f8;
+      --muted: #c4b9c9;
+      --line: #43364a;
+      --soft: #251d2b;
+      --cream: #211922;
+      --good: #7dd7a6;
+      --shadow: 0 20px 65px rgba(0, 0, 0, .38);
+    }
+    * { box-sizing: border-box; }
+    html, body { min-height: 100%; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 10% 10%, rgba(73,35,101,.10), transparent 34%),
+        linear-gradient(180deg, var(--cream), var(--paper) 34%);
+      font: 18px/1.55 Arial, Helvetica, sans-serif;
+    }
+    button, select { font: inherit; }
+    button { min-height: 44px; }
+    .app { min-height: 100vh; display: grid; grid-template-rows: auto 5px 1fr auto; }
+    .topbar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 20px;
+      align-items: center;
+      padding: 16px clamp(18px, 4vw, 58px) 14px;
+      background: color-mix(in srgb, var(--paper) 92%, transparent);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+    }
+    .brand { display: flex; gap: 15px; align-items: center; min-width: 0; }
+    .shield { width: 46px; height: 64px; flex: 0 0 auto; }
+    .brand-copy { min-width: 0; }
+    .eyebrow {
+      margin: 0 0 2px;
+      color: var(--muted);
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    .brand h1 {
+      margin: 0;
+      color: var(--purple);
+      font: 700 clamp(1.15rem, 2.4vw, 1.7rem)/1.15 Georgia, "Times New Roman", serif;
+    }
+    html[data-theme="dark"] .brand h1 { color: #d9bdea; }
+    .toolbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+    .icon-button, .nav-button, .action-button {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--paper);
+      color: var(--purple);
+      cursor: pointer;
+      font-weight: 700;
+      padding: 10px 15px;
+    }
+    .icon-button { width: 46px; padding: 10px; display: grid; place-items: center; }
+    .forms-button { white-space: nowrap; }
+    .icon-button svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+    .icon-button:hover, .nav-button:hover, .action-button:hover { border-color: var(--purple); background: var(--soft); }
+    button:focus-visible, select:focus-visible, [tabindex]:focus-visible { outline: 3px solid #b67bd0; outline-offset: 3px; }
+    .slide-select {
+      min-height: 44px;
+      max-width: 240px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      color: var(--ink);
+      background: var(--paper);
+      padding: 8px 36px 8px 12px;
+      appearance: none;
+      background-image: linear-gradient(45deg, transparent 50%, var(--purple) 50%), linear-gradient(135deg, var(--purple) 50%, transparent 50%);
+      background-position: calc(100% - 16px) 19px, calc(100% - 11px) 19px;
+      background-size: 5px 5px, 5px 5px;
+      background-repeat: no-repeat;
+    }
+    .progress-track { background: var(--line); }
+    .progress-bar { height: 5px; width: 0; background: linear-gradient(90deg, var(--rust), var(--purple)); transition: width .25s ease; }
+    main { padding: clamp(18px, 3vw, 38px) clamp(18px, 5vw, 72px); display: grid; }
+    .slide {
+      width: min(1180px, 100%);
+      min-height: min(690px, calc(100vh - 205px));
+      margin: auto;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      padding: clamp(24px, 4vw, 52px);
+      display: grid;
+      grid-template-rows: auto auto auto 1fr auto;
+      gap: 18px;
+    }
+    .slide[hidden] { display: none; }
+    .slide-meta { display: flex; gap: 10px 18px; align-items: center; flex-wrap: wrap; }
+    .section-chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 32px;
+      padding: 5px 11px;
+      color: #fff;
+      background: var(--purple);
+      border-radius: 999px;
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+    .slide-number { color: var(--muted); font-weight: 700; font-size: .88rem; }
+    .slide h2 {
+      margin: 0;
+      color: var(--purple);
+      font: 700 clamp(1.55rem, 3.4vw, 2.7rem)/1.12 Georgia, "Times New Roman", serif;
+    }
+    html[data-theme="dark"] .slide h2 { color: #dfc3ef; }
+    .instruction { margin: -8px 0 0; color: var(--muted); font-size: .96rem; }
+    .prompt-card {
+      align-self: center;
+      background: var(--cream);
+      border: 1px solid #e2d2bf;
+      border-left: 7px solid var(--rust);
+      border-radius: 0 16px 16px 0;
+      padding: clamp(20px, 3vw, 34px);
+    }
+    html[data-theme="dark"] .prompt-card { border-color: #594637; }
+    .prompt-label {
+      display: block;
+      margin-bottom: 9px;
+      color: var(--rust);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .prompt {
+      margin: 0;
+      font-size: clamp(1.3rem, 3vw, 2.15rem);
+      line-height: 1.35;
+      text-wrap: balance;
+    }
+    .blank { display: inline-block; min-width: 7.5ch; border-bottom: 3px solid currentColor; color: transparent; transform: translateY(-2px); }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .action-button.primary { background: var(--purple); color: #fff; border-color: var(--purple); }
+    .action-button.secondary { color: var(--rust); }
+    .answer-panel, .equivalent-panel {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px 20px;
+      background: var(--soft);
+      animation: reveal .22s ease-out;
+    }
+    .answer-panel[hidden], .equivalent-panel[hidden], .equivalent-answer[hidden] { display: none; }
+    .form-panel[hidden] { display: none; }
+    .form-panel {
+      margin-top: 14px;
+      border: 1px solid #d9c5e5;
+      border-left: 6px solid var(--purple-2);
+      border-radius: 14px;
+      padding: 16px 19px;
+      background: color-mix(in srgb, var(--soft) 82%, var(--paper));
+      animation: reveal .22s ease-out;
+    }
+    .form-panel h3 { margin: 0 0 5px; color: var(--purple); font-size: .88rem; text-transform: uppercase; letter-spacing: .06em; }
+    .form-name { margin: 0 0 4px; font-size: 1.18rem; font-weight: 800; }
+    .form-pattern { margin: 0; color: var(--muted); }
+    .answer-panel { border-left: 6px solid var(--good); }
+    .equivalent-panel { border-left: 6px solid var(--purple-2); }
+    .answer-panel h3, .equivalent-panel h3 { margin: 0 0 8px; color: var(--purple); font-size: 1.05rem; }
+    html[data-theme="dark"] .answer-panel h3, html[data-theme="dark"] .equivalent-panel h3 { color: #dfc3ef; }
+    .answer-text { margin: 0 0 9px; font-size: 1.13rem; }
+    .explanation { margin: 0; color: var(--muted); }
+    .equivalent-prompt { margin: 0 0 14px; font-size: 1.16rem; }
+    .equivalent-answer { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+    .slide-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 8px; border-top: 1px solid var(--line); }
+    .position { color: var(--muted); font-weight: 700; }
+    .nav { display: flex; gap: 8px; }
+    .nav-button.primary { background: var(--purple); color: #fff; border-color: var(--purple); }
+    .nav-button:disabled { opacity: .38; cursor: not-allowed; }
+    .bottom-note {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px clamp(18px, 4vw, 58px) 12px;
+      color: var(--muted);
+      font-size: .76rem;
+    }
+    .model-writing { max-height: 34vh; overflow: auto; padding-right: 10px; }
+    .forms-drawer {
+      position: fixed;
+      inset: 0 0 0 auto;
+      z-index: 30;
+      width: min(560px, 94vw);
+      height: 100vh;
+      overflow: auto;
+      padding: 24px;
+      color: var(--ink);
+      background: var(--paper);
+      border-left: 1px solid var(--line);
+      box-shadow: -22px 0 70px rgba(34, 18, 43, .24);
+    }
+    .forms-drawer[hidden] { display: none; }
+    .drawer-head { display: flex; justify-content: space-between; gap: 16px; align-items: center; margin-bottom: 18px; }
+    .drawer-head h2 { margin: 0; color: var(--purple); font: 700 1.65rem/1.2 Georgia, serif; }
+    .forms-list { display: grid; gap: 11px; }
+    .form-reference { border: 1px solid var(--line); border-radius: 13px; padding: 14px 16px; background: var(--soft); }
+    .form-reference h3 { margin: 0 0 5px; color: var(--purple); font-size: 1rem; }
+    .form-reference p { margin: 3px 0; }
+    .form-reference .pattern { color: var(--rust); font-weight: 700; }
+    .drawer-backdrop { position: fixed; inset: 0; z-index: 29; background: rgba(22, 12, 28, .42); backdrop-filter: blur(2px); }
+    .drawer-backdrop[hidden] { display: none; }
+    @keyframes reveal { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    @media (max-width: 760px) {
+      .topbar { grid-template-columns: 1fr; }
+      .toolbar { justify-content: flex-start; }
+      .slide-select { max-width: none; flex: 1 1 210px; }
+      .slide { min-height: calc(100vh - 280px); border-radius: 16px; }
+      .slide-footer { align-items: flex-start; flex-direction: column; }
+      .nav { width: 100%; }
+      .nav-button { flex: 1; }
+      .bottom-note span:last-child { display: none; }
+    }
+    @media print {
+      .toolbar, .progress-track, .actions, .slide-footer, .bottom-note { display: none !important; }
+      body { background: #fff; }
+      main { padding: 0; }
+      .slide { display: block !important; min-height: auto; box-shadow: none; border: 0; break-after: page; }
+      .answer-panel, .equivalent-panel { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="shield" aria-label="Weber State University shield" viewBox="0 0 101.5463 140.7382" role="img">
+          <path d="M99.6832,38.9351V1.86H1.8579v37.4678c0,70.4141,48.9127,99.2725,48.9127,99.2725h0s49.1827-27.0679,48.9127-99.4688v-.1963Z" fill="#492365"/>
+          <path d="M50.7358,140.7382l-.9118-.5396c-.4964-.2943-49.824-30.2114-49.824-100.8708V0h101.5452v38.9351c.2679,72.8509-49.3765,101.0182-49.8772,101.2962l-.9323.507ZM3.7203,3.7199v35.6079c0,35.7712,13.0327,60.4065,23.9647,74.7762,9.983,13.1105,20.0806,20.3059,23.1123,22.309,3.0598-1.8968,13.1884-8.7568,23.1735-21.6836,10.9584-14.186,23.9894-38.8129,23.8541-75.5896V3.7199H3.7203Z" fill="#fff"/>
+          <path d="M72.4767,35.8118c-6.9316-9.108-5.7603-13.2453-5.7603-13.2453,0,0-3.673,6.5858-5.5192,12.0518-2.2606,6.6637,2.2036,13.5275,2.2036,13.5275l7.5855,11.0015c2.9375,4.5948-4.319,15.2731-4.319,15.2731l-15.719-36.6134c-6.3836-14.8562-2.5653-20.4691-2.5653-20.4691-13.0041,13.7154-11.2732,22.358-9.2843,28.4042,0,0,2.8617,7.089,6.5247,16.1564l-5.0465,13.1189-10.1245-24.0957c-3.5177-9.1411.2637-15.2815.2637-15.2815-16.3344,14.2881-10.2961,28.9689-7.1974,36.4665,6.9601,16.8962,11.5637,27.6193,12.6467,30.5463.2311.6296.4417,1.1529.4417,1.1529h3.1049c.2595-.0406.4701-.1716.6296-.4086.1595-.229,1.1692-3.5324,1.1692-3.5324l8.2419-27.7298c5.3572,13.2826,12.0372,29.6965,12.4625,30.8205.2064.548.3454.8502.3454.8502-.008,0,3.0476,0,3.0476,0,.1741-.0327.3479-.1143.558-.3759.2454-.3269,1.3229-3.5977,1.3229-3.5977l12.0619-34.8473c5.9056-15.3631-1.4757-21.8142-7.0744-29.1732Z" fill="#fff"/>
+        </svg>
+        <div class="brand-copy">
+          <p class="eyebrow">Spanish 3000 Proficiency Development</p>
+          <h1>Repaso del examen final: Unidad 3</h1>
+        </div>
+      </div>
+      <div class="toolbar">
+        <select id="slideSelect" class="slide-select" aria-label="Ir a una pregunta"></select>
+        <button id="formsButton" class="action-button forms-button" type="button" aria-expanded="false" aria-controls="formsDrawer">Formas</button>
+        <button id="themeButton" class="icon-button" type="button" aria-label="Cambiar el tema" title="Cambiar el tema">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 14.1A8.7 8.7 0 0 1 9.9 3.3 8.8 8.8 0 1 0 20.7 14.1Z"/></svg>
+        </button>
+        <button id="fullscreenButton" class="icon-button" type="button" aria-label="Pantalla completa" title="Pantalla completa">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>
+        </button>
+      </div>
+    </header>
+    <div class="progress-track" aria-hidden="true"><div id="progressBar" class="progress-bar"></div></div>
+    <main id="deck" aria-live="polite"></main>
+    <footer class="bottom-note">
+      <span>Weber State University | Dr. Rama</span>
+      <span>Teclas: izquierda/derecha para navegar, G para la forma, R para revelar, E para un equivalente</span>
+    </footer>
+  </div>
+  <div id="drawerBackdrop" class="drawer-backdrop" hidden></div>
+  <aside id="formsDrawer" class="forms-drawer" hidden aria-label="Referencia de formas gramaticales">
+    <div class="drawer-head">
+      <h2>Formas del examen</h2>
+      <button id="closeFormsButton" class="icon-button" type="button" aria-label="Cerrar la referencia" title="Cerrar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+      </button>
+    </div>
+    <p class="instruction">Usa esta referencia para nombrar la forma y después explicar por qué encaja en el contexto.</p>
+    <div id="formsList" class="forms-list"></div>
+  </aside>
+
+  <script>
+    const slides = [
+      {section:'I', n:1, title:'El futuro simple', instruction:'Completa con la forma que expresa el significado indicado.', prompt:'Dentro de diez años, nuestras ciudades <span class="blank">______</span> (tener) más transporte público.', answer:'<strong>tendrán</strong>', explanation:'La expresión <em>dentro de diez años</em> sitúa la predicción en el futuro. <em>Tener</em> usa la raíz irregular <em>tendr-</em> y la terminación <em>-án</em>.', pool:'future'},
+      {section:'I', n:2, title:'El condicional en una situación imaginada', instruction:'Relaciona la forma verbal con la condición presentada.', prompt:'Yo <span class="blank">______</span> (ir) al concierto si no tuviera que trabajar.', answer:'<strong>iría</strong>', explanation:'La condición con <em>si + imperfecto de subjuntivo</em> presenta una situación imaginada. El resultado va en condicional: <em>iría</em>.', pool:'conditional'},
+      {section:'I', n:3, title:'Valoración y presente de subjuntivo', instruction:'Completa la cláusula subordinada.', prompt:'Es importante que los organizadores <span class="blank">______</span> (poner) más asientos.', answer:'<strong>pongan</strong>', explanation:'<em>Es importante que</em> presenta una valoración, no una afirmación independiente. Por eso la cláusula subordinada usa el presente de subjuntivo.', pool:'presentSubj'},
+      {section:'I', n:4, title:'Una entidad buscada, no identificada', instruction:'Decide si la entidad se presenta como conocida o pendiente.', prompt:'Buscamos un cajón que <span class="blank">______</span> (tener) divisiones para los cables.', answer:'<strong>tenga</strong>', explanation:'El cajón todavía no está identificado. La cláusula describe una característica deseada de una entidad pendiente, así que usamos subjuntivo.', pool:'adjectiveSearch'},
+      {section:'I', n:5, title:'Acción futura con cuando', instruction:'Completa la cláusula temporal.', prompt:'Cuando <span class="blank">______</span> (terminar, nosotros) de comer, pediremos el postre.', answer:'<strong>terminemos</strong>', explanation:'La acción de terminar todavía está pendiente. Después de <em>cuando</em>, una referencia futura no realizada lleva subjuntivo.', pool:'futureTime'},
+      {section:'I', n:6, title:'Influencia en el pasado', instruction:'Mantén la concordancia temporal.', prompt:'La profesora recomendó que nosotros <span class="blank">______</span> (practicar) antes de la entrevista.', answer:'<strong>practicáramos</strong> o <strong>practicásemos</strong>', explanation:'El verbo principal está en pasado y expresa una recomendación. La acción subordinada se presenta como propuesta, por eso usamos imperfecto de subjuntivo.', pool:'pastInfluence'},
+      {section:'I', n:7, title:'Reacción a un hecho reciente', instruction:'Usa una forma perfecta del subjuntivo.', prompt:'Me alegra que ustedes <span class="blank">______</span> (probar) las arepas.', answer:'<strong>hayan probado</strong>', explanation:'La prueba de las arepas ya ocurrió, pero la reacción se expresa ahora. El presente perfecto del subjuntivo conecta el hecho anterior con la reacción presente.', pool:'presentPerfectSubj'},
+      {section:'I', n:8, title:'Duda pasada sobre una acción anterior', instruction:'Ordena las dos capas del pasado.', prompt:'Dudaba que Ana <span class="blank">______</span> (guardar) el cargador antes de salir.', answer:'<strong>hubiera guardado</strong> o <strong>hubiese guardado</strong>', explanation:'La duda está en el pasado y guardar habría ocurrido antes de ese punto. Esa anterioridad dentro de un marco subjuntivo requiere pluscuamperfecto de subjuntivo.', pool:'pluperfectDoubt'},
+      {section:'I', n:9, title:'Deseo sobre el pasado', instruction:'Expresa un resultado pasado que ya no puede cambiarse.', prompt:'Ojalá el grupo nos <span class="blank">______</span> (avisar) antes del cambio.', answer:'<strong>hubiera avisado</strong> o <strong>hubiese avisado</strong>', explanation:'El hablante lamenta algo que no ocurrió a tiempo. <em>Ojalá + pluscuamperfecto de subjuntivo</em> expresa un deseo contrafactual sobre el pasado.', pool:'pluperfectWish'},
+      {section:'I', n:10, title:'Futuro irregular', instruction:'Completa la decisión para el próximo viaje.', prompt:'Para el próximo viaje, yo <span class="blank">______</span> (hacer) la reserva con tiempo.', answer:'<strong>haré</strong>', explanation:'La frase presenta un plan futuro. <em>Hacer</em> usa la raíz irregular <em>har-</em> y la terminación de primera persona <em>-é</em>.', pool:'futureIrregular'},
+
+      {section:'II', n:1, title:'Antecedente conocido', instruction:'Elige indicativo o subjuntivo según la referencia.', prompt:'Conozco un lugar que <span class="blank">______</span> (servir) pupusas los domingos.', answer:'<strong>sirve</strong>', explanation:'El lugar existe y el hablante lo conoce. La cláusula relativa aporta información sobre un referente identificado, así que usamos indicativo.', pool:'adjectiveFact'},
+      {section:'II', n:2, title:'Antecedente pendiente', instruction:'Elige indicativo o subjuntivo según la referencia.', prompt:'Quiero un lugar que <span class="blank">______</span> (tener) opciones vegetarianas.', answer:'<strong>tenga</strong>', explanation:'El hablante no identifica un lugar concreto; expresa las propiedades del lugar que quiere encontrar. Esa referencia pendiente favorece el subjuntivo.', pool:'adjectiveSearch'},
+      {section:'II', n:3, title:'Aunque con información no confirmada', instruction:'Decide si la lluvia se afirma como un hecho.', prompt:'Aunque <span class="blank">______</span> (llover) mañana, iremos al concierto.', answer:'<strong>llueva</strong>', explanation:'La lluvia de mañana no se afirma como un hecho. <em>Aunque + subjuntivo</em> concede una posibilidad sin comprometerse con su realidad.', pool:'aunqueUnknown'},
+      {section:'II', n:4, title:'Aunque con un hecho observable', instruction:'Decide si la lluvia se afirma como un hecho.', prompt:'Aunque <span class="blank">______</span> (llover) ahora, el concierto sigue.', answer:'<strong>llueve</strong>', explanation:'La lluvia se presenta como una realidad observable ahora. <em>Aunque + indicativo</em> concede un hecho que el hablante acepta como real.', pool:'aunqueFact'},
+      {section:'II', n:5, title:'En cuanto y una acción pendiente', instruction:'Interpreta la referencia temporal.', prompt:'Te llamaré en cuanto <span class="blank">______</span> (llegar) al hotel.', answer:'<strong>llegue</strong>', explanation:'La llegada todavía no ha ocurrido. Las conjunciones temporales como <em>en cuanto</em> llevan subjuntivo cuando introducen una acción futura pendiente.', pool:'futureTime'},
+      {section:'II', n:6, title:'Cuando y una acción habitual', instruction:'Interpreta la referencia temporal.', prompt:'Siempre te llamo cuando <span class="blank">______</span> (llegar) al hotel.', answer:'<strong>llego</strong>', explanation:'<em>Siempre</em> presenta una rutina. La llegada se trata como parte habitual y real de esa rutina, por eso usamos indicativo.', pool:'habitualTime'},
+      {section:'II', n:7, title:'Negación de una creencia', instruction:'Decide si el contenido se afirma.', prompt:'No creo que el cajón <span class="blank">______</span> (estar) bien organizado.', answer:'<strong>esté</strong>', explanation:'<em>No creo que</em> rechaza o pone en duda el contenido subordinado. La organización no se presenta como un hecho afirmado, así que usamos subjuntivo.', pool:'doubtPresent'},
+      {section:'II', n:8, title:'Creencia afirmada', instruction:'Decide si el contenido se afirma.', prompt:'Creo que estas llaves <span class="blank">______</span> (ser) del auto.', answer:'<strong>son</strong>', explanation:'<em>Creo que</em> presenta la proposición como una creencia afirmada. No hay negación ni suspensión del compromiso, por eso usamos indicativo.', pool:'beliefPresent'},
+      {section:'II', n:9, title:'Petición pasada', instruction:'Mantén la relación temporal entre las cláusulas.', prompt:'La profesora pidió que nosotros <span class="blank">______</span> (explicar) nuestra decisión.', answer:'<strong>explicáramos</strong> o <strong>explicásemos</strong>', explanation:'La petición está en pasado y proyecta una acción subordinada. Esa combinación lleva imperfecto de subjuntivo.', pool:'pastInfluence'},
+      {section:'II', n:10, title:'Posibilidad de una acción ya realizada', instruction:'Usa una forma perfecta si la acción puede haber ocurrido.', prompt:'Es posible que ellos ya <span class="blank">______</span> (comprar) las entradas.', answer:'<strong>hayan comprado</strong>', explanation:'La compra posiblemente ya ocurrió. <em>Es posible que</em> abre un espacio no confirmado y <em>ya</em> sitúa la acción antes del presente: presente perfecto del subjuntivo.', pool:'presentPerfectPossibility'},
+
+      {section:'III', n:1, title:'Si: posibilidad abierta', instruction:'Completa el resultado posible.', prompt:'Si encontramos vuelos baratos, <span class="blank">______</span> (viajar, nosotros) a Perú.', answer:'<strong>viajaremos</strong>', explanation:'La condición se presenta como abierta y realizable: <em>si + presente de indicativo</em>. El resultado proyectado va en futuro simple.', pool:'ifOpen'},
+      {section:'III', n:2, title:'Si: situación imaginada', instruction:'Completa la condición hipotética.', prompt:'Si yo <span class="blank">______</span> (tener) más dinero, compraría entradas cerca del escenario.', answer:'<strong>tuviera</strong> o <strong>tuviese</strong>', explanation:'La oración imagina una situación distinta de la actual. Usamos <em>si + imperfecto de subjuntivo</em> y condicional en el resultado.', pool:'ifHypothetical'},
+      {section:'III', n:3, title:'Si: pasado alternativo', instruction:'Completa el resultado que no ocurrió.', prompt:'Si el mesero nos hubiera explicado el plato, lo <span class="blank">______</span> (pedir, nosotros).', answer:'<strong>habríamos pedido</strong>', explanation:'La condición pasada no se cumplió. El patrón es <em>si + pluscuamperfecto de subjuntivo</em> y <em>condicional compuesto</em> para el resultado alternativo.', pool:'ifPast'},
+      {section:'III', n:4, title:'Si: condición realista', instruction:'Completa la condición que todavía puede cumplirse.', prompt:'Si la fiesta <span class="blank">______</span> (terminar) temprano, podremos guardar las sobras.', answer:'<strong>termina</strong>', explanation:'La condición se presenta como una posibilidad real. Después de <em>si</em> usamos presente de indicativo, no presente de subjuntivo.', pool:'ifOpen'},
+      {section:'III', n:5, title:'Si: hipótesis presente', instruction:'Completa la condición imaginada.', prompt:'Si el cajón <span class="blank">______</span> (tener) más espacio, yo guardaría todos los cables.', answer:'<strong>tuviera</strong> o <strong>tuviese</strong>', explanation:'La frase imagina un cajón distinto del que existe. La condición lleva imperfecto de subjuntivo y el resultado lleva condicional.', pool:'ifHypothetical'},
+
+      {section:'IV', n:1, title:'Traducción: condición abierta', instruction:'Traduce de manera natural al español.', prompt:'If the restaurant has pupusas, we will order them.', answer:'<strong>Si el restaurante tiene pupusas, las pediremos.</strong>', explanation:'La condición es realizable: <em>si + presente de indicativo</em>. El resultado va en futuro. <em>Las</em> sustituye a <em>las pupusas</em>.', pool:'translateOpen'},
+      {section:'IV', n:2, title:'Traducción: situación imaginada', instruction:'Traduce de manera natural al español.', prompt:'I would go to the concert if the tickets were cheaper.', answer:'<strong>Iría al concierto si las entradas fueran más baratas.</strong>', explanation:'La situación es hipotética: condicional en el resultado e imperfecto de subjuntivo después de <em>si</em>.', pool:'translateHypothetical'},
+      {section:'IV', n:3, title:'Traducción: reacción presente', instruction:'Traduce de manera natural al español.', prompt:'I am glad that you have tried arepas.', answer:'<strong>Me alegra que hayas probado las arepas.</strong>', explanation:'La reacción ocurre ahora y la experiencia ya ocurrió. Por eso usamos presente perfecto del subjuntivo.', pool:'translatePerfect'},
+      {section:'IV', n:4, title:'Traducción: deseo contrafactual', instruction:'Traduce de manera natural al español.', prompt:'I wish they had told us about the delay.', answer:'<strong>Ojalá nos hubieran avisado del retraso.</strong>', explanation:'El aviso no ocurrió a tiempo. <em>Ojalá + pluscuamperfecto de subjuntivo</em> expresa el deseo imposible de cambiar ese pasado.', pool:'translateWish'},
+      {section:'IV', n:5, title:'Traducción: resultado alternativo', instruction:'Traduce de manera natural al español.', prompt:'We would have changed our plans if the flight had been canceled.', answer:'<strong>Habríamos cambiado nuestros planes si el vuelo hubiera sido cancelado.</strong>', explanation:'El resultado lleva condicional compuesto y la condición no realizada lleva pluscuamperfecto de subjuntivo.', pool:'translatePast'},
+
+      {section:'V', n:1, title:'Respuesta conectada', instruction:'Organiza una respuesta de 180 a 220 palabras que integre las cinco estructuras.', prompt:'Imagina un viaje, un concierto, una comida o una celebración que no salió como se esperaba. Explica qué pasó, reacciona a lo ocurrido, da una recomendación y presenta un plan para la próxima vez.', answer:`<div class="model-writing"><strong>Modelo posible:</strong><br><br>El mes pasado viajé con dos amigos para asistir a un concierto. Habíamos comprado las entradas con mucha anticipación, pero el día del viaje nuestro vuelo salió con cuatro horas de retraso. Cuando llegamos a la ciudad, el concierto ya había empezado. Me sorprendió que la aerolínea no nos hubiera avisado antes, porque habríamos cambiado nuestros planes si hubiéramos conocido el problema. Aun así, alcanzamos a escuchar la segunda mitad del concierto y después encontramos un restaurante que servía pupusas y arepas.<br><br>Me alegra que hayamos podido disfrutar parte de la noche, pero recomiendo que los viajeros confirmen el estado del vuelo antes de salir de casa. Si tuviera que hacer el mismo viaje otra vez, llegaría al aeropuerto más temprano y reservaría un vuelo por la mañana. Si la aerolínea nos hubiera informado a tiempo, habríamos tomado el tren. Para el próximo viaje, descargaré la aplicación de la aerolínea y guardaré una copia de todas las reservaciones. Así tendremos más opciones si algo vuelve a salir mal.</div>`, explanation:'El modelo conecta una narración pasada con una reacción, una recomendación, una hipótesis presente, un pasado alternativo y un plan futuro. Las formas se eligen por la relación temporal y discursiva, no por una lista aislada de “palabras activadoras”.', pool:'writing'}
+    ];
+
+    const pools = {
+      future: [
+        {prompt:'En veinte años, muchas personas <span class="blank">______</span> (vivir) en ciudades más densas.', answer:'<strong>vivirán</strong>', explanation:'Es una predicción futura; infinitivo completo más <em>-án</em>.'},
+        {prompt:'El próximo semestre, nosotros <span class="blank">______</span> (estudiar) otros temas.', answer:'<strong>estudiaremos</strong>', explanation:'Plan futuro con la terminación <em>-emos</em>.'}
+      ],
+      conditional: [
+        {prompt:'Yo <span class="blank">______</span> (comprar) esas entradas si costaran menos.', answer:'<strong>compraría</strong>', explanation:'Resultado imaginado: condicional simple.'},
+        {prompt:'Nosotros <span class="blank">______</span> (salir) más si tuviéramos tiempo.', answer:'<strong>saldríamos</strong>', explanation:'La condición hipotética proyecta un resultado en condicional.'}
+      ],
+      presentSubj: [
+        {prompt:'Es esencial que ustedes <span class="blank">______</span> (traer) sus notas.', answer:'<strong>traigan</strong>', explanation:'Una valoración introduce una acción presentada como necesaria, no afirmada.'},
+        {prompt:'Es mejor que Ana <span class="blank">______</span> (hacer) la reserva hoy.', answer:'<strong>haga</strong>', explanation:'La recomendación impersonal requiere presente de subjuntivo.'}
+      ],
+      adjectiveSearch: [
+        {prompt:'Necesitamos una aplicación que <span class="blank">______</span> (funcionar) sin internet.', answer:'<strong>funcione</strong>', explanation:'La aplicación deseada todavía no está identificada.'},
+        {prompt:'Busco unas entradas que no <span class="blank">______</span> (costar) demasiado.', answer:'<strong>cuesten</strong>', explanation:'Se describen entradas pendientes de encontrar.'}
+      ],
+      futureTime: [
+        {prompt:'Saldremos en cuanto <span class="blank">______</span> (dejar) de nevar.', answer:'<strong>deje</strong>', explanation:'La acción temporal sigue pendiente.'},
+        {prompt:'Te escribiré cuando <span class="blank">______</span> (saber) la hora exacta.', answer:'<strong>sepa</strong>', explanation:'Referencia futura no realizada después de <em>cuando</em>.'}
+      ],
+      pastInfluence: [
+        {prompt:'El guía sugirió que nosotros <span class="blank">______</span> (llegar) temprano.', answer:'<strong>llegáramos</strong> o <strong>llegásemos</strong>', explanation:'Sugerencia pasada más imperfecto de subjuntivo.'},
+        {prompt:'La profesora pidió que yo <span class="blank">______</span> (explicar) mi respuesta.', answer:'<strong>explicara</strong> o <strong>explicase</strong>', explanation:'Petición pasada que proyecta una acción subordinada.'}
+      ],
+      presentPerfectSubj: [
+        {prompt:'Me sorprende que tú <span class="blank">______</span> (terminar) tan pronto.', answer:'<strong>hayas terminado</strong>', explanation:'Acción completada antes de una reacción presente.'},
+        {prompt:'Nos alegra que ellos <span class="blank">______</span> (venir) al evento.', answer:'<strong>hayan venido</strong>', explanation:'Hecho anterior conectado con una emoción actual.'}
+      ],
+      pluperfectDoubt: [
+        {prompt:'No creía que ellos <span class="blank">______</span> (salir) antes del amanecer.', answer:'<strong>hubieran salido</strong> o <strong>hubiesen salido</strong>', explanation:'Acción anterior a una duda situada en el pasado.'},
+        {prompt:'Dudábamos que Marta <span class="blank">______</span> (ver) el mensaje.', answer:'<strong>hubiera visto</strong> o <strong>hubiese visto</strong>', explanation:'La posible lectura ocurrió antes del marco pasado de la duda.'}
+      ],
+      pluperfectWish: [
+        {prompt:'Ojalá nosotros <span class="blank">______</span> (reservar) una mesa.', answer:'<strong>hubiéramos reservado</strong> o <strong>hubiésemos reservado</strong>', explanation:'Lamento sobre una acción pasada que no ocurrió.'},
+        {prompt:'Ojalá ella me <span class="blank">______</span> (decir) la verdad.', answer:'<strong>hubiera dicho</strong> o <strong>hubiese dicho</strong>', explanation:'Deseo contrafactual referido al pasado.'}
+      ],
+      futureIrregular: [
+        {prompt:'Mañana yo <span class="blank">______</span> (poner) los documentos en la maleta.', answer:'<strong>pondré</strong>', explanation:'Raíz irregular <em>pondr-</em> más <em>-é</em>.'},
+        {prompt:'El próximo año, ustedes <span class="blank">______</span> (poder) viajar más.', answer:'<strong>podrán</strong>', explanation:'Raíz irregular <em>podr-</em> más <em>-án</em>.'}
+      ],
+      adjectiveFact: [
+        {prompt:'Tengo una amiga que <span class="blank">______</span> (tocar) la guitarra.', answer:'<strong>toca</strong>', explanation:'La amiga existe y está identificada.'},
+        {prompt:'Conocemos un restaurante que <span class="blank">______</span> (abrir) hasta tarde.', answer:'<strong>abre</strong>', explanation:'Se afirma una característica de un lugar conocido.'}
+      ],
+      aunqueUnknown: [
+        {prompt:'Aunque <span class="blank">______</span> (hacer) frío mañana, iremos al mercado.', answer:'<strong>haga</strong>', explanation:'El frío futuro se presenta como posibilidad.'},
+        {prompt:'Aunque no <span class="blank">______</span> (haber) entradas, iremos a preguntar.', answer:'<strong>haya</strong>', explanation:'No se afirma que falten entradas; se concede esa posibilidad.'}
+      ],
+      aunqueFact: [
+        {prompt:'Aunque <span class="blank">______</span> (estar) cansado, sigue cocinando.', answer:'<strong>está</strong>', explanation:'El cansancio se presenta como un hecho observable.'},
+        {prompt:'Aunque no <span class="blank">______</span> (tener) dinero, siempre comparte lo que tiene.', answer:'<strong>tiene</strong>', explanation:'Se concede una realidad afirmada.'}
+      ],
+      habitualTime: [
+        {prompt:'Siempre descanso cuando <span class="blank">______</span> (llegar) a casa.', answer:'<strong>llego</strong>', explanation:'Rutina habitual, por eso indicativo.'},
+        {prompt:'Cada vez que Ana <span class="blank">______</span> (viajar), compra un recuerdo.', answer:'<strong>viaja</strong>', explanation:'La expresión describe una conducta repetida y real.'}
+      ],
+      doubtPresent: [
+        {prompt:'No pienso que esta solución <span class="blank">______</span> (ser) práctica.', answer:'<strong>sea</strong>', explanation:'La negación suspende la afirmación del contenido.'},
+        {prompt:'Dudo que ellos <span class="blank">______</span> (venir) hoy.', answer:'<strong>vengan</strong>', explanation:'La venida se presenta como dudosa.'}
+      ],
+      beliefPresent: [
+        {prompt:'Pienso que esta solución <span class="blank">______</span> (ser) práctica.', answer:'<strong>es</strong>', explanation:'La proposición se presenta como creencia afirmada.'},
+        {prompt:'Creo que ellos <span class="blank">______</span> (venir) hoy.', answer:'<strong>vienen</strong>', explanation:'El hablante se compromete con la afirmación.'}
+      ],
+      presentPerfectPossibility: [
+        {prompt:'Puede que Ana ya <span class="blank">______</span> (salir) de casa.', answer:'<strong>haya salido</strong>', explanation:'Posibilidad presente sobre una acción ya completada.'},
+        {prompt:'Es posible que ustedes <span class="blank">______</span> (ver) ese video.', answer:'<strong>hayan visto</strong>', explanation:'Experiencia anterior presentada como no confirmada.'}
+      ],
+      ifOpen: [
+        {prompt:'Si mañana <span class="blank">______</span> (nevar), cancelaremos el viaje.', answer:'<strong>nieva</strong>', explanation:'Condición abierta: <em>si + presente de indicativo</em>.'},
+        {prompt:'Si conseguimos una mesa, <span class="blank">______</span> (cenar, nosotros) allí.', answer:'<strong>cenaremos</strong>', explanation:'Condición posible en presente y resultado futuro.'}
+      ],
+      ifHypothetical: [
+        {prompt:'Si yo <span class="blank">______</span> (saber) la respuesta, te la diría.', answer:'<strong>supiera</strong> o <strong>supiese</strong>', explanation:'Hipótesis presente con imperfecto de subjuntivo.'},
+        {prompt:'Si tuviéramos más tiempo, <span class="blank">______</span> (visitar, nosotros) el museo.', answer:'<strong>visitaríamos</strong>', explanation:'Resultado condicional de una situación imaginada.'}
+      ],
+      ifPast: [
+        {prompt:'Si hubiéramos salido antes, no <span class="blank">______</span> (perder) el vuelo.', answer:'<strong>habríamos perdido</strong>', explanation:'Resultado alternativo en condicional compuesto.'},
+        {prompt:'Si ella me <span class="blank">______</span> (avisar), habría llevado otra chaqueta.', answer:'<strong>hubiera avisado</strong> o <strong>hubiese avisado</strong>', explanation:'Condición pasada no realizada en pluscuamperfecto de subjuntivo.'}
+      ],
+      translateOpen: [
+        {prompt:'If it rains tomorrow, we will stay home.', answer:'<strong>Si llueve mañana, nos quedaremos en casa.</strong>', explanation:'Condición abierta en presente; resultado en futuro.'},
+        {prompt:'If they confirm the reservation, we will go.', answer:'<strong>Si confirman la reservación, iremos.</strong>', explanation:'La condición se presenta como posible y realizable.'}
+      ],
+      translateHypothetical: [
+        {prompt:'I would buy the tickets if they were cheaper.', answer:'<strong>Compraría las entradas si fueran más baratas.</strong>', explanation:'Condicional más imperfecto de subjuntivo.'},
+        {prompt:'We would travel more if we had time.', answer:'<strong>Viajaríamos más si tuviéramos tiempo.</strong>', explanation:'Situación imaginada en el presente.'}
+      ],
+      translatePerfect: [
+        {prompt:'I am surprised that they have arrived already.', answer:'<strong>Me sorprende que ya hayan llegado.</strong>', explanation:'Reacción actual a una acción ya completada.'},
+        {prompt:'We are happy that you have come.', answer:'<strong>Nos alegra que hayas venido.</strong>', explanation:'Presente perfecto del subjuntivo después de una emoción.'}
+      ],
+      translateWish: [
+        {prompt:'I wish we had made a reservation.', answer:'<strong>Ojalá hubiéramos hecho una reservación.</strong>', explanation:'Deseo contrafactual sobre el pasado.'},
+        {prompt:'I wish she had called me.', answer:'<strong>Ojalá me hubiera llamado.</strong>', explanation:'Lamento por una acción que no ocurrió.'}
+      ],
+      translatePast: [
+        {prompt:'They would have arrived earlier if they had left on time.', answer:'<strong>Habrían llegado antes si hubieran salido a tiempo.</strong>', explanation:'Resultado alternativo y condición pasada no realizada.'},
+        {prompt:'We would have ordered it if the waiter had recommended it.', answer:'<strong>Lo habríamos pedido si el mesero lo hubiera recomendado.</strong>', explanation:'Condicional compuesto más pluscuamperfecto de subjuntivo.'}
+      ],
+      writing: [
+        {prompt:'Imagina que una cena importante salió mal. Narra el problema, reacciona, recomienda una solución, cambia una decisión pasada y explica qué harás la próxima vez.', answer:'<strong>Plan modelo:</strong> problema pasado; reacción con <em>me alegra que / me sorprende que</em>; recomendación con presente de subjuntivo; hipótesis con <em>si tuviera...</em>; pasado alternativo con <em>si hubiéramos...</em>; plan en futuro.', explanation:'Organiza por funciones comunicativas. Cada forma verbal debe aportar una relación distinta.'},
+        {prompt:'Imagina que perdiste un concierto por un problema de viaje. Cuenta la historia y presenta alternativas presentes, pasadas y futuras.', answer:'<strong>Plan modelo:</strong> narración breve; reacción a lo ocurrido; <em>si tuviera otra oportunidad...</em>; <em>si el vuelo hubiera salido...</em>; recomendación; plan futuro.', explanation:'No acumules formas aisladas. Conecta cada estructura con la cronología de la historia.'}
+      ]
+    };
+
+    const formInfo = {
+      future: {name:'Futuro simple', pattern:'infinitivo + -é, -ás, -á, -emos, -éis, -án'},
+      conditional: {name:'Condicional simple', pattern:'infinitivo + -ía, -ías, -ía, -íamos, -íais, -ían'},
+      presentSubj: {name:'Presente de subjuntivo', pattern:'valoración + que + presente de subjuntivo'},
+      adjectiveSearch: {name:'Presente de subjuntivo en cláusula adjetival', pattern:'antecedente buscado o no identificado + que + subjuntivo'},
+      futureTime: {name:'Presente de subjuntivo en cláusula temporal futura', pattern:'cuando / en cuanto + subjuntivo, resultado futuro'},
+      pastInfluence: {name:'Imperfecto de subjuntivo', pattern:'verbo de influencia en pasado + que + imperfecto de subjuntivo'},
+      presentPerfectSubj: {name:'Presente perfecto de subjuntivo', pattern:'haya, hayas, haya, hayamos, hayan + participio'},
+      pluperfectDoubt: {name:'Pluscuamperfecto de subjuntivo', pattern:'hubiera / hubiese + participio; anterioridad dentro de una duda pasada'},
+      pluperfectWish: {name:'Pluscuamperfecto de subjuntivo', pattern:'ojalá + hubiera / hubiese + participio'},
+      futureIrregular: {name:'Futuro simple con raíz irregular', pattern:'raíz irregular + terminaciones del futuro'},
+      adjectiveFact: {name:'Presente de indicativo en cláusula adjetival', pattern:'antecedente conocido + que + indicativo'},
+      aunqueUnknown: {name:'Presente de subjuntivo con aunque', pattern:'aunque + subjuntivo para una posibilidad no confirmada'},
+      aunqueFact: {name:'Presente de indicativo con aunque', pattern:'aunque + indicativo para un hecho aceptado'},
+      habitualTime: {name:'Presente de indicativo en cláusula temporal habitual', pattern:'siempre / cada vez + cuando + indicativo'},
+      doubtPresent: {name:'Presente de subjuntivo después de duda o negación', pattern:'no creer / dudar + que + subjuntivo'},
+      beliefPresent: {name:'Presente de indicativo después de una creencia afirmada', pattern:'creer / pensar + que + indicativo'},
+      presentPerfectPossibility: {name:'Presente perfecto de subjuntivo', pattern:'posibilidad presente + que + haya(n) + participio'},
+      ifOpen: {name:'Oración con si de posibilidad abierta', pattern:'si + presente de indicativo, futuro / presente / imperativo'},
+      ifHypothetical: {name:'Oración con si hipotética', pattern:'si + imperfecto de subjuntivo, condicional simple'},
+      ifPast: {name:'Oración con si contrafactual del pasado', pattern:'si + pluscuamperfecto de subjuntivo, condicional compuesto'},
+      translateOpen: {name:'Oración con si de posibilidad abierta', pattern:'si + presente de indicativo, futuro simple'},
+      translateHypothetical: {name:'Oración con si hipotética', pattern:'condicional simple + si + imperfecto de subjuntivo'},
+      translatePerfect: {name:'Presente perfecto de subjuntivo', pattern:'reacción presente + que + haya(s/n) + participio'},
+      translateWish: {name:'Pluscuamperfecto de subjuntivo', pattern:'ojalá + hubiera / hubiese + participio'},
+      translatePast: {name:'Condicional compuesto y pluscuamperfecto de subjuntivo', pattern:'habría + participio + si + hubiera + participio'},
+      writing: {name:'Integración de formas y relaciones temporales', pattern:'futuro + subjuntivo + hipótesis presente + pasado alternativo + forma perfecta'}
+    };
+
+    const formsCatalog = [
+      {name:'Futuro simple', pattern:'infinitivo + terminaciones del futuro', use:'Predicción, promesa o plan proyectado.'},
+      {name:'Condicional simple', pattern:'infinitivo + terminaciones en -ía', use:'Resultado imaginado, cortesía o futuro visto desde el pasado.'},
+      {name:'Presente de subjuntivo', pattern:'raíz de yo + terminaciones opuestas', use:'Acción no afirmada dentro de una valoración, influencia, duda, búsqueda o relación futura.'},
+      {name:'Imperfecto de subjuntivo', pattern:'tercera persona plural del pretérito sin -ron + -ra / -se', use:'Subordinación bajo un marco pasado y condiciones hipotéticas.'},
+      {name:'Presente perfecto de subjuntivo', pattern:'haya(s/n) + participio', use:'Acción anterior conectada con una reacción, posibilidad o evaluación presente.'},
+      {name:'Pluscuamperfecto de subjuntivo', pattern:'hubiera / hubiese + participio', use:'Acción anterior dentro de un marco pasado no afirmado o contrafactual.'},
+      {name:'Condicional compuesto', pattern:'habría(s/n) + participio', use:'Resultado pasado que habría ocurrido bajo otra condición.'},
+      {name:'Si: posibilidad abierta', pattern:'si + presente de indicativo, futuro / presente / imperativo', use:'Condición presentada como realizable.'},
+      {name:'Si: hipótesis presente', pattern:'si + imperfecto de subjuntivo, condicional', use:'Situación imaginada o contraria a la realidad actual.'},
+      {name:'Si: pasado alternativo', pattern:'si + pluscuamperfecto de subjuntivo, condicional compuesto', use:'Condición pasada no realizada y su resultado alternativo.'},
+      {name:'Indicativo en subordinadas', pattern:'referente conocido, hecho aceptado o acción habitual', use:'El hablante presenta el contenido como parte de la realidad compartida.'}
+    ];
+
+    const deck = document.getElementById('deck');
+    const select = document.getElementById('slideSelect');
+    const progressBar = document.getElementById('progressBar');
+    const formsButton = document.getElementById('formsButton');
+    const formsDrawer = document.getElementById('formsDrawer');
+    const formsList = document.getElementById('formsList');
+    const closeFormsButton = document.getElementById('closeFormsButton');
+    const drawerBackdrop = document.getElementById('drawerBackdrop');
+    const themeButton = document.getElementById('themeButton');
+    const fullscreenButton = document.getElementById('fullscreenButton');
+    let active = 0;
+    const equivalentCursor = new Map();
+
+    function sectionName(section) {
+      return {I:'Formas', II:'Modo', III:'Oraciones con si', IV:'Traducción', V:'Producción'}[section];
+    }
+
+    function buildDeck() {
+      const groups = new Map();
+      slides.forEach((item, index) => {
+        if (!groups.has(item.section)) {
+          const group = document.createElement('optgroup');
+          group.label = `${item.section}. ${sectionName(item.section)}`;
+          groups.set(item.section, group);
+          select.append(group);
+        }
+        const option = document.createElement('option');
+        option.value = index;
+        option.textContent = `${item.section}.${item.n} ${item.title}`;
+        groups.get(item.section).append(option);
+
+        const slide = document.createElement('section');
+        slide.className = 'slide';
+        slide.dataset.index = index;
+        slide.hidden = index !== 0;
+        slide.innerHTML = `
+          <div class="slide-meta">
+            <span class="section-chip">${item.section}. ${sectionName(item.section)}</span>
+            <span class="slide-number">Pregunta ${item.n} de esta sección</span>
+          </div>
+          <h2 tabindex="-1">${item.title}</h2>
+          <p class="instruction">${item.instruction}</p>
+          <div>
+            <div class="prompt-card">
+              <span class="prompt-label">Problema original</span>
+              <p class="prompt">${item.prompt}</p>
+            </div>
+            <div class="actions">
+              <button class="action-button form-button" type="button" aria-expanded="false">Mostrar forma gramatical</button>
+              <button class="action-button primary reveal-button" type="button" aria-expanded="false">Revelar respuesta</button>
+              <button class="action-button secondary equivalent-button" type="button">+ Problema equivalente</button>
+            </div>
+            <div class="form-panel" hidden>
+              <h3>Forma gramatical</h3>
+              <p class="form-name">${formInfo[item.pool].name}</p>
+              <p class="form-pattern">${formInfo[item.pool].pattern}</p>
+            </div>
+            <div class="answer-panel" hidden>
+              <h3>Respuesta y explicación</h3>
+              <p class="answer-text">${item.answer}</p>
+              <p class="explanation">${item.explanation}</p>
+            </div>
+            <div class="equivalent-panel" hidden>
+              <h3>Problema equivalente</h3>
+              <p class="equivalent-prompt"></p>
+              <button class="action-button equivalent-reveal" type="button" aria-expanded="false">Revelar respuesta equivalente</button>
+              <div class="equivalent-answer" hidden></div>
+            </div>
+          </div>
+          <div class="slide-footer">
+            <span class="position">${index + 1} / ${slides.length}</span>
+            <div class="nav">
+              <button class="nav-button previous" type="button">Anterior</button>
+              <button class="nav-button primary next" type="button">Siguiente</button>
+            </div>
+          </div>`;
+        deck.append(slide);
+      });
+      wireControls();
+    }
+
+    function wireControls() {
+      deck.querySelectorAll('.slide').forEach((slide, index) => {
+        const reveal = slide.querySelector('.reveal-button');
+        const answer = slide.querySelector('.answer-panel');
+        const formButton = slide.querySelector('.form-button');
+        const formPanel = slide.querySelector('.form-panel');
+        const equivalent = slide.querySelector('.equivalent-button');
+        const equivalentPanel = slide.querySelector('.equivalent-panel');
+        const equivalentReveal = slide.querySelector('.equivalent-reveal');
+        const equivalentAnswer = slide.querySelector('.equivalent-answer');
+        reveal.addEventListener('click', () => {
+          const show = answer.hidden;
+          answer.hidden = !show;
+          reveal.textContent = show ? 'Ocultar respuesta' : 'Revelar respuesta';
+          reveal.setAttribute('aria-expanded', String(show));
+        });
+        formButton.addEventListener('click', () => {
+          const show = formPanel.hidden;
+          formPanel.hidden = !show;
+          formButton.textContent = show ? 'Ocultar forma gramatical' : 'Mostrar forma gramatical';
+          formButton.setAttribute('aria-expanded', String(show));
+        });
+        equivalent.addEventListener('click', () => addEquivalent(index));
+        equivalentReveal.addEventListener('click', () => {
+          const show = equivalentAnswer.hidden;
+          equivalentAnswer.hidden = !show;
+          equivalentReveal.textContent = show ? 'Ocultar respuesta equivalente' : 'Revelar respuesta equivalente';
+          equivalentReveal.setAttribute('aria-expanded', String(show));
+        });
+        slide.querySelector('.previous').addEventListener('click', () => showSlide(index - 1, true));
+        slide.querySelector('.next').addEventListener('click', () => showSlide(index + 1, true));
+      });
+    }
+
+    function addEquivalent(index) {
+      const item = slides[index];
+      const pool = pools[item.pool];
+      const cursor = ((equivalentCursor.get(index) ?? -1) + 1) % pool.length;
+      equivalentCursor.set(index, cursor);
+      const problem = pool[cursor];
+      const slide = deck.querySelector(`[data-index="${index}"]`);
+      const panel = slide.querySelector('.equivalent-panel');
+      const answer = slide.querySelector('.equivalent-answer');
+      const reveal = slide.querySelector('.equivalent-reveal');
+      slide.querySelector('.equivalent-prompt').innerHTML = problem.prompt;
+      answer.innerHTML = `<p class="answer-text">${problem.answer}</p><p class="explanation">${problem.explanation}</p>`;
+      answer.hidden = true;
+      reveal.textContent = 'Revelar respuesta equivalente';
+      reveal.setAttribute('aria-expanded', 'false');
+      slide.querySelector('.equivalent-button').textContent = '+ Otro problema equivalente';
+      panel.hidden = false;
+      panel.scrollIntoView({behavior:'smooth', block:'nearest'});
+    }
+
+    function showSlide(index, focus = false) {
+      if (index < 0 || index >= slides.length) return;
+      active = index;
+      deck.querySelectorAll('.slide').forEach((slide, i) => { slide.hidden = i !== index; });
+      select.value = String(index);
+      progressBar.style.width = `${((index + 1) / slides.length) * 100}%`;
+      const current = deck.querySelector(`[data-index="${index}"]`);
+      current.querySelector('.previous').disabled = index === 0;
+      current.querySelector('.next').disabled = index === slides.length - 1;
+      if (focus) current.querySelector('h2').focus({preventScroll:true});
+      window.scrollTo({top:0, behavior:'instant'});
+    }
+
+    select.addEventListener('change', () => showSlide(Number(select.value), true));
+    document.addEventListener('keydown', event => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.target.closest('button, select, input, textarea, [contenteditable]')) return;
+      if (event.key === 'ArrowLeft') { event.preventDefault(); showSlide(active - 1, true); }
+      if (event.key === 'ArrowRight') { event.preventDefault(); showSlide(active + 1, true); }
+      if (event.key.toLowerCase() === 'r') { event.preventDefault(); deck.querySelector(`[data-index="${active}"] .reveal-button`).click(); }
+      if (event.key.toLowerCase() === 'g') { event.preventDefault(); deck.querySelector(`[data-index="${active}"] .form-button`).click(); }
+      if (event.key.toLowerCase() === 'e') { event.preventDefault(); addEquivalent(active); }
+      if (event.key === 'Home') { event.preventDefault(); showSlide(0, true); }
+      if (event.key === 'End') { event.preventDefault(); showSlide(slides.length - 1, true); }
+    });
+
+    themeButton.addEventListener('click', () => {
+      const dark = document.documentElement.dataset.theme !== 'dark';
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      themeButton.setAttribute('aria-pressed', String(dark));
+    });
+
+    fullscreenButton.hidden = !document.fullscreenEnabled;
+    fullscreenButton.addEventListener('click', async () => {
+      try {
+        if (document.fullscreenElement) await document.exitFullscreen();
+        else await document.documentElement.requestFullscreen();
+      } catch {
+        fullscreenButton.hidden = true;
+      }
+    });
+
+    function setFormsDrawer(open) {
+      formsDrawer.hidden = !open;
+      drawerBackdrop.hidden = !open;
+      formsButton.setAttribute('aria-expanded', String(open));
+      if (open) closeFormsButton.focus();
+      else formsButton.focus();
+    }
+
+    formsCatalog.forEach(form => {
+      const card = document.createElement('article');
+      card.className = 'form-reference';
+      card.innerHTML = `<h3>${form.name}</h3><p class="pattern">${form.pattern}</p><p>${form.use}</p>`;
+      formsList.append(card);
+    });
+    formsButton.addEventListener('click', () => setFormsDrawer(formsDrawer.hidden));
+    closeFormsButton.addEventListener('click', () => setFormsDrawer(false));
+    drawerBackdrop.addEventListener('click', () => setFormsDrawer(false));
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !formsDrawer.hidden) setFormsDrawer(false);
+    });
+
+    buildDeck();
+    showSlide(0);
+  </script>
+</body>
+</html>
