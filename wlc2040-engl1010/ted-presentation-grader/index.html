@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ENGL 1010 · Presentation Grader</title>
+<style>
+:root{color-scheme:light;--ink:#261e30;--purple:#492365;--muted:#62586d;--line:#ded6e5;--bg:#f5f2f8}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}header{background:#301443;color:white;padding:27px max(16px,calc((100% - 1080px)/2));border-bottom:4px solid #ab84c9}h1,h2,h3,p{margin:0}h1{font-size:clamp(1.65rem,5vw,2.4rem);line-height:1.2;margin:.25rem 0}.eyebrow{letter-spacing:.11em;text-transform:uppercase;font-size:.82rem;font-weight:750;color:#eee1fa}main{max-width:1112px;margin:auto;padding:16px}.panel,article{background:white;border:1px solid var(--line);border-radius:14px;padding:16px}.panel{margin-bottom:16px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px}.grid.focus{grid-template-columns:minmax(0,650px);justify-content:center}.muted{color:var(--muted);font-size:.9rem}.spaced{margin-top:10px}.score{margin-left:auto;font-size:1.2rem;font-weight:800;color:var(--purple)}button,select,input{font:inherit;min-height:44px;border:1px solid #b3a3c3;border-radius:8px;background:white;color:var(--ink);padding:6px 10px}button{cursor:pointer;touch-action:manipulation}button[aria-pressed=true],.primary{background:var(--purple);color:white;border-color:var(--purple)}button:disabled{opacity:.48;cursor:default}:focus-visible{outline:3px solid #8657b5;outline-offset:2px}.criteria{margin:12px 0}.criterion{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 8px;padding:5px 0;border-top:1px solid #efebf2}.criterion button{min-width:44px}.criterion span{font-weight:650}.observer input{width:68px}.deduct{color:#962b46;border-color:#d7a6b2}.log{padding-left:20px;margin:6px 0 0}.log li{margin:5px 0}.log button{margin-left:5px}dialog{color:var(--ink);border:1px solid var(--line);border-radius:14px;width:min(460px,calc(100% - 24px));padding:18px;max-height:90vh;overflow:auto}dialog::backdrop{background:#21152d99}fieldset{border:0;padding:0;margin:10px 0}fieldset label{display:flex;align-items:center;gap:9px;min-height:44px}fieldset input{min-height:initial;width:20px;height:20px;accent-color:var(--purple)}#amount{width:84px}[hidden]{display:none!important}summary{cursor:pointer;padding:8px 0}.data-note{margin-top:8px}
+.grid.focus{grid-template-columns:minmax(0,840px)}.rubric-row{display:grid;grid-template-columns:minmax(8rem,1fr) auto minmax(7.3rem,auto) minmax(8.5rem,auto);gap:6px;align-items:start;padding:8px 0;border-top:1px solid #efebf2}.rubric-row>span{font-weight:650;align-self:center}.rubric-row .row{gap:4px}.rubric-row .row button{min-width:44px}.feedback-cell button{width:100%;font-size:.87rem}.feedback-cell ul{margin:4px 0 0;padding-left:16px;font-size:.84rem;overflow-wrap:anywhere}.fb-positive{color:#156249;background:#f2fbf6;border-color:#9cc9b6}.fb-improve{color:#764516;background:#fff8ed;border-color:#dcb58a}.history{margin-top:8px;border-top:1px solid var(--line)}.history ol{margin:0 0 4px;padding-left:22px}.history li{padding:4px 0}.history time{font-weight:650}.choices{display:grid;gap:6px;margin:10px 0}.choices button{text-align:left}.choices button[aria-pressed=true]{background:var(--purple);color:white}
+article{container-type:inline-size;min-width:0}@container(max-width:630px){.rubric-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.rubric-row>span,.rubric-row>.row{grid-column:1/-1}}
+.grading-toolbar{position:sticky;top:0;z-index:3;background:var(--bg);padding:8px 0;box-shadow:0 8px 9px -9px #30144370}.grading-toolbar .row{margin:0}.grading-toolbar .row+.row{margin-top:6px}#next:not(:disabled){background:var(--purple);color:white;border-color:var(--purple)}#position{font-weight:650}body.grading-focus>header{display:none}body.grading-focus main{padding-top:4px}.expanded-grading{overflow:hidden}.expanded-grading main{position:fixed;inset:0;z-index:2;max-width:none;background:var(--bg);overflow:auto;padding-bottom:max(16px,env(safe-area-inset-bottom))}:root:fullscreen{background:var(--bg);overflow:auto}
+.course-heading{display:flex;align-items:center;gap:14px}.wsu-shield{width:clamp(44px,8vw,68px);height:auto;flex:none}.course-footer{background:#492365;color:white;padding:15px 20px;text-align:center}body.grading-focus .course-footer{display:none}.expanded-grading .course-footer{display:none}
+</style></head><body>
+<header><div class="course-heading"><img class="wsu-shield" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz48c3ZnIGlkPSJMYXllcl8yIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDEuNTQ2MyAxNDAuNzM4MiI+PGcgaWQ9IkNvbXBvbmVudHMiPjxnIGlkPSJfMDE3YzBlNjQtYTc0YS00MDQwLWI4NWEtNDFjMDdiZmMyNDhjXzEiPjxwYXRoIGQ9Ik05OS42ODMyLDM4LjkzNTFWMS44NkgxLjg1Nzl2MzcuNDY3OGMwLDcwLjQxNDEsNDguOTEyNyw5OS4yNzI1LDQ4LjkxMjcsOTkuMjcyNWgwczQ5LjE4MjctMjcuMDY3OSw0OC45MTI3LTk5LjQ2ODh2LS4xOTYzWiIgc3R5bGU9ImZpbGw6IzQ5MjM2NTsiLz48cGF0aCBkPSJNNTAuNzM1OCwxNDAuNzM4MmwtLjkxMTgtLjUzOTZjLS40OTY0LS4yOTQzLTQ5LjgyNC0zMC4yMTE0LTQ5LjgyNC0xMDAuODcwOFYwaDEwMS41NDUydjM4LjkzNTFjLjI2NzksNzIuODUwOS00OS4zNzY1LDEwMS4wMTgyLTQ5Ljg3NzIsMTAxLjI5NjJsLS45MzIzLjUwN1pNMy43MjAzLDMuNzE5OXYzNS42MDc5YzAsMzUuNzcxMiwxMy4wMzI3LDYwLjQwNjUsMjMuOTY0Nyw3NC43NzYyLDkuOTgzLDEzLjExMDUsMjAuMDgwNiwyMC4zMDU5LDIzLjExMjMsMjIuMzA5LDMuMDU5OC0xLjg5NjgsMTMuMTg4NC04Ljc1NjgsMjMuMTczNS0yMS42ODM2LDEwLjk1ODQtMTQuMTg2LDIzLjk4OTQtMzguODEyOSwyMy44NTQxLTc1LjU4OTZWMy43MTk5SDMuNzIwM1oiIHN0eWxlPSJmaWxsOiNmZmY7Ii8+PHBhdGggZD0iTTcyLjQ3NjcsMzUuODExOGMtNi45MzE2LTkuMTA4LTUuNzYwMy0xMy4yNDUzLTUuNzYwMy0xMy4yNDUzLDAsMC0zLjY3Myw2LjU4NTgtNS41MTkyLDEyLjA1MTgtMi4yNjA2LDYuNjYzNywyLjIwMzYsMTMuNTI3NSwyLjIwMzYsMTMuNTI3NWw3LjU4NTUsMTEuMDAxNWMyLjkzNzUsNC41OTQ4LTQuMzE5LDE1LjI3MzEtNC4zMTksMTUuMjczMWwtMTUuNzE5LTM2LjYxMzRjLTYuMzgzNi0xNC44NTYyLTIuNTY1My0yMC40NjkxLTIuNTY1My0yMC40NjkxLTEzLjAwNDEsMTMuNzE1NC0xMS4yNzMyLDIyLjM1OC05LjI4NDMsMjguNDA0MiwwLDAsMi44NjE3LDcuMDg5LDYuNTI0NywxNi4xNTY0bC01LjA0NjUsMTMuMTE4OS0xMC4xMjQ1LTI0LjA5NTdjLTMuNTE3Ny05LjE0MTEuMjYzNy0xNS4yODE1LjI2MzctMTUuMjgxNS0xNi4zMzQ0LDE0LjI4ODEtMTAuMjk2MSwyOC45Njg5LTcuMTk3NCwzNi40NjY1LDYuOTYwMSwxNi44OTYyLDExLjU2MzcsMjcuNjE5MywxMi42NDY3LDMwLjU0NjMuMjMxMS42Mjk2LjQ0MTcsMS4xNTI5LjQ0MTcsMS4xNTI5aDMuMTA0OWMuMjU5NS0uMDQwNi40NzAxLS4xNzE2LjYyOTYtLjQwODYuMTU5NS0uMjI5LDEuMTY5Mi0zLjUzMjQsMS4xNjkyLTMuNTMyNGw4LjI0MTktMjcuNzI5OGM1LjM1NzIsMTMuMjgyNiwxMi4wMzcyLDI5LjY5NjUsMTIuNDYyNSwzMC44MjA1LjIwNjQuNTQ4LjM0NTQuODUwMi4zNDU0Ljg1MDItLjAwOCwwLDMuMDQ3NiwwLDMuMDQ3NiwwLC4xNzQxLS4wMzI3LjM0NzktLjExNDMuNTU4LS4zNzU5LjI0NTQtLjMyNjksMS4zMjI5LTMuNTk3NywxLjMyMjktMy41OTc3bDEyLjA2MTktMzQuODQ3M2M1LjkwNTYtMTUuMzYzMS0xLjQ3NTctMjEuODE0Mi03LjA3NDQtMjkuMTczMloiIHN0eWxlPSJmaWxsOiNmZmY7Ii8+PC9nPjwvZz48L3N2Zz4=" alt="Weber State University shield" width="68" height="68"><div><div class="eyebrow">ENGL 1010 International · Instructor use</div><h1>TED-Style Presentation Grader</h1><p>Reusable template · Morning and afternoon sessions</p></div></div></header>
+<main>
+<nav class="grading-toolbar" aria-label="Grading navigation">
+<div class="row"><button id="focusToggle" aria-controls="dashboardOptions" aria-pressed="false">Focus mode</button><button id="fullscreen" aria-pressed="false">Fullscreen</button><span id="screenStatus" class="muted" role="status"></span></div>
+<div class="row" id="focusTools"><button id="prev">Previous</button><button id="next">Next student</button><span id="position" class="muted" role="status"></span></div>
+</nav>
+<section id="dashboardOptions" class="panel" aria-label="Dashboard options">
+<div class="row"><button id="all" aria-pressed="false">All students</button><button id="one" aria-pressed="true">Single student</button><label for="session">Session</label><select id="session"><option value="both">Both sessions</option><option value="am">Morning</option><option value="pm">Afternoon</option></select><label id="studentLabel" for="student">Student</label><select id="student"></select></div>
+<p class="muted spaced">Tap 1–4 for each presentation criterion (75 points total). Enter observer ratings and attentiveness out of 25. Use the feedback columns to select as many observations as needed. Score changes appear in each student’s history.</p>
+<div class="row spaced"><button id="export">Export CSV</button><button id="rename">Label selected presenter</button><span id="status" class="muted" role="status"></span></div>
+<p class="muted data-note">Grades stay in this browser on this device. Export a CSV before closing, especially if you’re using an in-app preview. Nothing is sent to Canvas.</p>
+</section>
+<section id="cards" class="grid" aria-label="Student grades"></section>
+</main>
+<footer class="course-footer">Dr. Rama · Weber State University</footer>
+<dialog id="popup" aria-labelledby="popTitle"><form id="dedForm"><h2 id="popTitle">Point deduction</h2><p id="target"></p><fieldset><legend>Reason</legend><label><input type="radio" name="reason" value="Late" required>Late</label><label><input type="radio" name="reason" value="Interrupting">Interrupting</label><label><input type="radio" name="reason" value="Talking">Talking</label><label><input type="radio" name="reason" value="Inappropriate media use">Inappropriate media use</label></fieldset><label for="amount">Points to deduct</label> <input id="amount" type="number" min="1" max="100" value="1" required><div class="row spaced"><button type="button" id="cancel">Cancel</button><button class="primary" type="submit">Record deduction</button></div></form></dialog>
+<dialog id="feedback" aria-labelledby="fbTitle"><h2 id="fbTitle"></h2><p id="fbContext" class="muted"></p><div id="fbChoices" class="choices"></div><button type="button" class="primary" id="fbDone">Done</button></dialog>
+<script>
+'use strict';
+const roster={am:Array.from({length:9},(_,i)=>'Morning '+(i+1)),pm:Array.from({length:9},(_,i)=>'Afternoon '+(i+1))};
+let labels={};try{labels=JSON.parse(localStorage.getItem('engl1010-ted-template-labels')||'{}')||{};}catch{}
+const display=n=>labels[n]||n;
+const criteria=['Clear main idea','Organization','Evidence / examples','Delivery','Audience connection'];
+const feedbackTypes=['Strengths','Areas for improvement'];
+const feedbackOptions=[
+ [
+  ['Introduces the question of whether AI should be allowed on college assignments','States a clear position on AI use','Previews the reasons for the position','Builds a persuasive core message around one clear claim'],
+  ['State the AI-in-college-assignments question more explicitly','Make your position unmistakable','Preview why you take this position','Connect the core argument back to your position']
+ ],
+ [
+  ['Moves smoothly from the introduction to the argument','Uses clear transitions between research, survey findings, and the argument','Concludes by summarizing the position','Ends with a memorable question, prediction, or call to action'],
+  ['Add a clearer bridge from the hook to the debate','Use transitions to connect the research, survey, and argument','Revisit your position in the conclusion','End with a specific challenge, question, prediction, or takeaway']
+ ],
+ [
+  ['Explains an academic source in their own words','Shows how research shaped or challenged their thinking','Uses a specific example from a university or researcher','Identifies a pattern or surprise in the student survey','Explains what the survey findings mean for their position','Uses evidence and reasoning effectively (logos)'],
+  ['Explain the academic sources in your own words instead of listing them','Explain how the research changed or supported your thinking','Add a concrete academic example','Identify a pattern or surprising response in your survey','Explain what the survey results mean beyond the numbers','Connect each key piece of evidence to the claim it supports']
+ ],
+ [
+  ['Stays within the 5–7 minute speaking window','Speaks from notes or an outline without reading','Varies voice or pace to emphasize key points','Uses purposeful body language','Speaks clearly and with confidence'],
+  ['Aim for 5–7 minutes of speaking time','Use note cards as prompts instead of reading','Vary voice or pace to emphasize key points','Use body language to reinforce key ideas','Practice pacing, volume, or clarity']
+ ],
+ [
+  ['Hooks the audience with a statistic, story, question, or scenario','Uses relatable examples to show what is at stake','Uses an emotional appeal that fits the argument (pathos)','Builds credibility by presenting both sides fairly (ethos)','Leaves listeners with a meaningful takeaway'],
+  ['Open with a surprising fact, short story, strong question, or vivid scenario','Show why AI decisions matter to students and educators','Use a specific example or story to make the stakes feel real','Build credibility by treating another viewpoint fairly','Give the audience a takeaway they can carry with them']
+ ]
+];
+const key='engl1010-ted-public-template-v1';
+const $=id=>document.getElementById(id);
+let data={},mode='one',selected='',pending=null,focusMode=false,expanded=false;
+try{data=JSON.parse(localStorage.getItem(key)||'{}')||{};$('status').textContent='Local autosave ready';}catch{$('status').textContent='Local storage unavailable. Export before closing.';}
+function save(){try{localStorage.setItem(key,JSON.stringify(data));$('status').textContent='Saved on this device';}catch{$('status').textContent='Could not save locally. Export before closing.';}}
+function entry(n){const e=data[n]??={ratings:[null,null,null,null,null],observer:null,deductions:[]};e.history??=[];e.feedback??=criteria.map(()=>[[],[]]);return e;}
+const visible=()=>$('session').value==='both'?[...roster.am,...roster.pm]:roster[$('session').value];
+const sessionOf=n=>roster.am.includes(n)?'Morning':'Afternoon';
+const total=e=>{const d=e.deductions.reduce((sum,x)=>sum+(x.voidedAt?0:x.points),0);const p=e.ratings.every(Number.isInteger)?e.ratings.reduce((a,b)=>a+b,0)*3.75:null;return {d,p,final:p===null||e.observer===null?null:Math.max(0,p+e.observer-d)};};
+const fmt=x=>x===null?'—':String(Math.round(x*100)/100);
+const dateLabel=x=>new Date(x).toLocaleString(undefined,{dateStyle:'short',timeStyle:'medium'});
+const scoreLabel=v=>v===null?'Not scored':fmt(v);
+function record(e,field,before,after,reason=''){if(before===after)return; e.history.push({at:new Date().toISOString(),field,before,after,reason});}
+function historyLine(h){return h.field+': '+scoreLabel(h.before)+' → '+scoreLabel(h.after)+(h.reason?' · '+h.reason:'');}
+function tag(t,txt,cls){const e=document.createElement(t);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e;}
+function btn(text,fn,cls){const b=tag('button',text,cls);b.type='button';b.onclick=fn;return b;}
+function feedbackCell(n,i,j){
+ const saved=entry(n).feedback[i][j], cell=tag('div',undefined,'feedback-cell'), items=tag('ul');
+ const b=btn('',()=>openFeedback(n,i,j,b,sync),j===0?'fb-positive':'fb-improve');
+ function sync(){b.textContent=feedbackTypes[j]+(saved.length?' ('+saved.length+')':'');b.setAttribute('aria-label',b.textContent+' for '+n+', '+criteria[i]);items.replaceChildren(...saved.map(x=>tag('li',x.text)));items.hidden=!saved.length;}
+ sync();cell.append(b,items);return cell;
+}
+let feedbackTrigger=null;
+function openFeedback(n,i,j,trigger,updateCell){
+ feedbackTrigger=trigger;
+ $('fbTitle').textContent=feedbackTypes[j];$('fbContext').textContent=display(n)+' · '+criteria[i]+' · Tap to add or remove any number of observations.';
+ const saved=entry(n).feedback[i][j];
+ $('fbChoices').replaceChildren(...feedbackOptions[i][j].map(label=>{
+  const option=btn(label,()=>{
+   const old=saved.findIndex(x=>x.text===label);
+   if(old<0)saved.push({text:label,at:new Date().toISOString()});else saved.splice(old,1);
+   sync();updateCell();save();
+  });function sync(){option.setAttribute('aria-pressed',saved.some(x=>x.text===label));}
+  sync();return option;
+ }));
+ $('feedback').showModal();
+}
+$('fbDone').onclick=()=>$('feedback').close();
+$('feedback').addEventListener('close',()=>{feedbackTrigger?.focus();feedbackTrigger=null;});
+function render(){
+ const pool=visible(); if(!pool.includes(selected))selected=pool[0]; const focus=mode==='one';
+ $('all').setAttribute('aria-pressed',!focus);$('one').setAttribute('aria-pressed',focus);
+ $('focusTools').hidden=!focus;$('studentLabel').hidden=!focus;$('student').hidden=!focus;$('student').replaceChildren(...pool.map(n=>new Option(display(n),n)));$('student').value=selected;
+ const index=pool.indexOf(selected), upNext=pool[index+1];
+ $('prev').disabled=index===0;$('next').disabled=!upNext;$('next').textContent=upNext?'Next: '+display(upNext):'End of list';
+ $('position').textContent=display(selected)+' · '+(index+1)+' of '+pool.length;
+ $('cards').classList.toggle('focus',focus);$('cards').replaceChildren(...(focus?[selected]:pool).map(card));
+}
+function card(n){
+ const e=entry(n), el=tag('article'), head=tag('div',undefined,'row'), score=tag('span',undefined,'score');
+ const info=tag('div');info.append(tag('p',sessionOf(n),'muted'),tag('h2',display(n)));head.append(info,score);el.append(head);
+ const totals=tag('p',undefined,'muted');el.append(totals);
+ const history=tag('details',undefined,'history'), historyTitle=tag('summary'), events=tag('ol',undefined,'muted'), noHistory=tag('p','No adjustments recorded yet.','muted');
+ history.append(historyTitle,events,noHistory);
+ function refreshHistory(){historyTitle.textContent='Score change history ('+e.history.length+')';noHistory.hidden=!!e.history.length;events.hidden=!e.history.length;events.replaceChildren(...e.history.slice().reverse().map(h=>{const li=tag('li'),time=tag('time',dateLabel(h.at));time.dateTime=h.at;li.append(time,document.createTextNode(' · '+historyLine(h)));return li;}));}
+ function refresh(){const t=total(e);score.textContent=t.final===null?'In progress':fmt(t.final)+' / 100';totals.textContent='Talk: '+fmt(t.p)+' / 75 · Observer: '+fmt(e.observer)+' / 25 · Deductions: −'+t.d;}
+ const list=tag('div',undefined,'criteria');
+ criteria.forEach((label,i)=>{
+  const row=tag('div',undefined,'rubric-row'), group=tag('div',undefined,'row');group.setAttribute('role','group');group.setAttribute('aria-label',label+' for '+n);
+  const buttons=[1,2,3,4].map(v=>{const b=btn(String(v),()=>{const before=e.ratings[i];e.ratings[i]=before===v?null:v;record(e,label+' / 4',before,e.ratings[i]);sync();refresh();refreshHistory();save();});return b;});
+  function sync(){buttons.forEach((b,j)=>b.setAttribute('aria-pressed',e.ratings[i]===j+1));}
+  sync();group.append(...buttons);row.append(tag('span',label),group,feedbackCell(n,i,0),feedbackCell(n,i,1));list.append(row);
+ });
+ const observer=tag('div',undefined,'criterion observer'), controls=tag('div',undefined,'row'), input=tag('input');input.type='number';input.min=0;input.max=25;input.step=1;input.inputMode='numeric';input.value=e.observer??'';input.setAttribute('aria-label','Observer points for '+n);
+ function setObserver(v){record(e,'Observer / 25',e.observer,v);e.observer=v;input.value=v??'';refresh();refreshHistory();save();}
+ input.onchange=()=>setObserver(input.value===''?null:Math.min(25,Math.max(0,Math.round(Number(input.value)))));
+ const minus=btn('−',()=>setObserver(Math.max(0,(e.observer??1)-1))),plus=btn('+',()=>setObserver(Math.min(25,(e.observer??0)+1)));minus.setAttribute('aria-label','Subtract one observer point');plus.setAttribute('aria-label','Add one observer point');
+ controls.append(minus,input,plus);observer.append(tag('span','Observer / 25'),controls);list.append(observer);el.append(list);
+ el.append(btn('Deduct points',()=>{pending={student:n,pressedAt:new Date().toISOString(),trigger:document.activeElement};$('dedForm').reset();$('target').textContent='Student: '+display(n);$('popup').showModal();},'deduct'));
+ if(e.deductions.length){const details=tag('details'), log=tag('ul',undefined,'log');details.open=true;details.append(tag('summary','Deduction log ('+e.deductions.length+')'),log);
+  e.deductions.forEach(x=>{const li=tag('li','−'+x.points+' · '+x.reason+' · '+dateLabel(x.pressedAt)+(x.voidedAt?' · Voided '+dateLabel(x.voidedAt):''),'muted');if(!x.voidedAt)li.append(btn('Undo',()=>{const before=total(e).d;x.voidedAt=new Date().toISOString();record(e,'Total deductions',before,total(e).d,'Undo: '+x.reason);save();render();}));log.append(li);});el.append(details);}
+ el.append(history);refreshHistory();refresh();return el;
+}
+$('all').onclick=()=>{mode='all';render();};$('one').onclick=()=>{mode='one';render();};$('session').onchange=render;
+$('student').onchange=()=>{selected=$('student').value;render();};
+function step(offset){const pool=visible(),target=pool[pool.indexOf(selected)+offset];if(!target)return;selected=target;render();if(expanded)document.querySelector('main').scrollTop=0;else window.scrollTo(0,0);}
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+$('focusToggle').onclick=()=>{
+ focusMode=!focusMode;$('dashboardOptions').hidden=focusMode;document.body.classList.toggle('grading-focus',focusMode);
+ $('focusToggle').setAttribute('aria-pressed',focusMode);$('focusToggle').textContent=focusMode?'Show options':'Focus mode';
+ if(focusMode){mode='one';render();}
+};
+function syncScreen(){
+ const active=expanded||Boolean(document.fullscreenElement);
+ $('fullscreen').setAttribute('aria-pressed',active);$('fullscreen').textContent=active?'Exit fullscreen':'Fullscreen';
+}
+function setExpanded(value){expanded=value;document.body.classList.toggle('expanded-grading',value);$('screenStatus').textContent=value?'Expanded view · browser fullscreen unavailable':'';syncScreen();}
+$('fullscreen').onclick=async()=>{
+ if(expanded){setExpanded(false);return;}
+ if(document.fullscreenElement){try{await document.exitFullscreen();}catch{$('screenStatus').textContent='Use your browser’s fullscreen control to exit.';}return;}
+ try{if(!document.documentElement.requestFullscreen)throw Error();await document.documentElement.requestFullscreen();syncScreen();}
+ catch{setExpanded(true);}
+};
+document.addEventListener('fullscreenchange',syncScreen);
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&expanded&&!$('popup').open&&!$('feedback').open)setExpanded(false);});
+$('cancel').onclick=()=>$('popup').close();$('popup').addEventListener('close',()=>{pending?.trigger?.focus();pending=null;});
+$('dedForm').onsubmit=event=>{event.preventDefault();if(!pending)return;const reason=new FormData(event.currentTarget).get('reason'), points=Number($('amount').value);if(!reason||!Number.isInteger(points)||points<1||points>100)return;const e=entry(pending.student),before=total(e).d;e.deductions.push({points,reason,pressedAt:pending.pressedAt});record(e,'Total deductions',before,total(e).d,reason);$('popup').close();save();render();};
+$('rename').onclick=()=>{const label=window.prompt('Name for '+selected,labels[selected]||'');if(label===null)return;labels[selected]=label.trim().slice(0,80);try{localStorage.setItem('engl1010-ted-template-labels',JSON.stringify(labels));}catch{$('status').textContent='Label kept for this tab only.';}render();};
+$('export').onclick=()=>{
+ const rows=[['Student','Session',...criteria,'Presentation / 75','Observer / 25','Deducted','Final / 100','Deduction history (ISO timestamps)','Score change history (ISO timestamps)',...criteria.flatMap(label=>feedbackTypes.map(type=>label+' — '+type))]];
+ for(const n of [...roster.am,...roster.pm]){const e=entry(n),t=total(e);rows.push([display(n),sessionOf(n),...e.ratings,t.p,e.observer,t.d,t.final,e.deductions.map(x=>x.pressedAt+' | -'+x.points+' | '+x.reason+(x.voidedAt?' | Voided '+x.voidedAt:'')).join('; '),e.history.map(h=>h.at+' | '+historyLine(h)).join('\n'),...e.feedback.flatMap(pair=>pair.map(items=>items.map(x=>x.at+' | '+x.text).join('\n')))]);}
+ const csv=rows.map(row=>row.map(x=>'"'+String(x??'').replaceAll('"','""')+'"').join(',')).join('\r\n');
+ const url=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'})), a=tag('a');a.href=url;a.download='ENGL1010_TED_Grades.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);$('status').textContent='CSV export started';
+};
+render();
+</script></body></html>
