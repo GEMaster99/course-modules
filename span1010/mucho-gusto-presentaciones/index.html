@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta name="g2-build" content="20261214T185945-m8fb">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Mucho gusto: día uno · SPAN 1010</title>
+<style>
+*{box-sizing:border-box}
+body{--bg:#fff;--soft:#f4eef9;--line:#ded5e6;--ink:#261e30;--muted:#5f5469;--accent:#492365;margin:0;font:18px/1.5 Lato,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink)}
+body.dark{--bg:#19171e;--soft:#2d2338;--line:#4d4059;--ink:#f3eff8;--muted:#c5bccc;--accent:#d6b0f5}
+header{background:#301443;color:#fff;padding:14px 18px;display:flex;align-items:center;gap:12px}
+.wsu-shield{width:40px;height:auto;flex:none}
+header small{display:block;letter-spacing:.08em;text-transform:uppercase;opacity:.85;font-size:12px}
+header h1{margin:0;font-size:22px;line-height:1.2}
+header .sp{flex:1}
+header button{background:transparent;border-color:#ffffff66}
+nav{display:flex;gap:6px;flex-wrap:wrap;padding:10px 18px;background:var(--soft)}
+nav button{background:var(--bg);color:var(--accent);border-color:var(--line);font-size:15px}
+nav button[aria-current="step"]{background:#492365;color:#fff;border-color:#492365}
+main{max-width:980px;margin:0 auto;padding:18px}
+section{display:none}
+section.on{display:block}
+h2{color:var(--accent);margin:4px 0;font-size:28px}
+.en{color:var(--muted);margin:0 0 14px;font-size:16px}
+button{font:inherit;font-size:16px;border-radius:8px;padding:9px 14px;cursor:pointer;background:#492365;color:#fff;border:1px solid #492365}
+button.quiet{background:var(--bg);color:var(--accent);border-color:var(--line)}
+button:focus-visible{outline:3px solid #c28aef;outline-offset:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:680px){.grid{grid-template-columns:1fr}header h1{font-size:18px}}
+.card{border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.phrase .es{font-size:36px;line-height:1.2;font-weight:700;color:var(--accent);margin:0 0 6px}
+.phrase .mean{color:var(--muted);min-height:1.5em;margin:0 0 8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.line{font-size:28px;line-height:1.5;border-left:6px solid var(--line);padding:6px 0 6px 14px;margin:12px 0;visibility:hidden}
+.line.shown{visibility:visible;animation:in .5s ease}
+.line.b{border-color:#492365}
+.who{font-weight:700;color:var(--accent);font-size:18px;margin-right:10px}
+.w{display:inline-block;border-radius:6px;padding:0 2px}
+.w.mask{background:var(--soft);color:transparent;border-bottom:3px solid var(--accent);transition:color .3s;cursor:pointer}
+.w.mask.peek{color:var(--ink)}
+@keyframes in{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}
+.count{display:flex;gap:10px;margin:10px 0;flex-wrap:wrap}
+.count button{width:56px;height:56px;border-radius:50%;font-size:22px;background:var(--bg);color:var(--accent);border:2px solid #492365;padding:0}
+.count button[aria-pressed="true"]{background:#492365;color:#fff}
+.name{font-size:40px;font-weight:700;color:var(--accent);text-align:center;margin:8px 0}
+#clock{font-size:96px;font-weight:700;text-align:center;color:var(--accent);line-height:1.1;font-variant-numeric:tabular-nums}
+#clock.done{animation:flash .6s ease 4}
+@keyframes flash{50%{opacity:.2}}
+.center{justify-content:center}
+footer{background:#492365;color:#fff;text-align:center;padding:12px;margin-top:26px;font-size:15px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <img class="wsu-shield" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz48c3ZnIGlkPSJMYXllcl8yIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5Ni4xMzI4IDEzNC4zNzc3Ij48ZyBpZD0iQ29tcG9uZW50cyI+PGcgaWQ9Il8xNTk3NTcyZi1lYWNmLTRmNjMtOTYyMC02NzY4ZGQzNDhiZTFfMSI+PHBhdGggZD0iTTk2LjEzMTcsMzYuNDM5NlYwSDB2MzYuODIxNWMwLDY5LjIwMDYsNDguMDYyOSw5Ny41NTYxLDQ4LjA2MjksOTcuNTU2MWgwczQ4LjMzMTgtMjYuNjA2LDQ4LjA2ODgtOTcuNzUxM3YtLjE4NjhaIiBzdHlsZT0iZmlsbDojNDkyMzY1OyIvPjxwYXRoIGQ9Ik02OS4zOTIxLDMzLjM2MTZjLTYuODEwNS04Ljk0NDgtNS42NTg2LTEzLjAxNDYtNS42NTg2LTEzLjAxNDYsMCwwLTMuNjA3Nyw2LjQ3MTktNS40MjUyLDExLjg0NDQtMi4yMjA0LDYuNTQ2MywyLjE2NSwxMy4yOTM1LDIuMTY1LDEzLjI5MzVsNy40NTc4LDEwLjgwODljMi44ODM2LDQuNTE3OC00LjI0NDMsMTUuMDE1OS00LjI0NDMsMTUuMDE1OWwtMTUuNDUwMy0zNS45Nzg3Yy02LjI3Mi0xNC42MDMyLTIuNTE4OS0yMC4xMTg4LTIuNTE4OS0yMC4xMTg4LTEyLjc3ODcsMTMuNDc1Ni0xMS4wODM2LDIxLjk3MTItOS4xMjUsMjcuOTA4NywwLDAsMi44MTY5LDYuOTczLDYuNDEyOCwxNS44Nzc2bC00Ljk1NywxMi44OTI3LTkuOTU0OS0yMy42NzY4Yy0zLjQ1NDYtOC45ODI1LjI2MjQtMTUuMDExMS4yNjI0LTE1LjAxMTEtMTYuMDUxOSwxNC4wMzgzLTEwLjExNzksMjguNDYxOS03LjA3MjgsMzUuODI5Nyw2LjgzODMsMTYuNjAyMSwxMS4zNjQzLDI3LjE0MTUsMTIuNDI3NywzMC4wMTYzLjIyNzQuNjIxNy40MzI2LDEuMTM1OS40MzI2LDEuMTM1OWgzLjA1MTVjLjI1NzEtLjA0MTQuNDYxNS0uMTY2Ny42MTk0LS40MDE5LjE1NzgtLjIyMjIsMS4xNTA4LTMuNDc0MSwxLjE1MDgtMy40NzQxbDguMDk2NS0yNy4yNDljNS4yNjYxLDEzLjA1MjQsMTEuODMzMSwyOS4xODI4LDEyLjI0NjksMzAuMjk0LjIwNTIuNTM1NS4zMzg3LjgzMjIuMzM4Ny44MzIyLS4wMDUzLDAsMi45OTg5LDAsMi45OTg5LDAsLjE3MDMtLjAzNjcuMzM4Ny0uMTE1OC41NDU1LS4zNzIzLjI0NDEtLjMxOTIsMS4zMDE1LTMuNTMyMSwxLjMwMTUtMy41MzIxbDExLjg1MDMtMzQuMjQ4YzUuODA1Ni0xNS4wOTk3LTEuNDUxMS0yMS40MzU3LTYuOTUxMi0yOC42NzIzWiIgc3R5bGU9ImZpbGw6I2ZmZjsiLz48L2c+PC9nPjwvc3ZnPg==" alt="Weber State University">
+  <div><small>SPAN 1010 · Día uno</small><h1>Mucho gusto: presentaciones</h1></div>
+  <span class="sp"></span>
+  <button id="mode" type="button" aria-pressed="false">Modo oscuro</button>
+</header>
+<nav aria-label="Pasos">
+  <button type="button" data-go="0">1 · Frases</button>
+  <button type="button" data-go="1">2 · Copia el modelo</button>
+  <button type="button" data-go="2">3 · Circula</button>
+  <button type="button" data-go="3">4 · Presenta</button>
+</nav>
+<main>
+
+<section>
+  <h2>Cuatro frases</h2>
+  <p class="en">Four phrases. Listen, then repeat.</p>
+  <div class="grid">
+    <div class="card phrase"><p class="es">¡Hola!</p><p class="mean" data-en="Hi!"></p><div class="row"><button data-say="¡Hola!">Escucha</button><button class="quiet" data-show>English</button></div></div>
+    <div class="card phrase"><p class="es">¿Cómo te llamas?<br>Me llamo…</p><p class="mean" data-en="What is your name? My name is…"></p><div class="row"><button data-say="¿Cómo te llamas? Me llamo Ana.">Escucha</button><button class="quiet" data-show>English</button></div></div>
+    <div class="card phrase"><p class="es">Mucho gusto.</p><p class="mean" data-en="Nice to meet you."></p><div class="row"><button data-say="Mucho gusto.">Escucha</button><button class="quiet" data-show>English</button></div></div>
+    <div class="card phrase"><p class="es">Adiós.</p><p class="mean" data-en="Goodbye."></p><div class="row"><button data-say="Adiós.">Escucha</button><button class="quiet" data-show>English</button></div></div>
+  </div>
+</section>
+
+<section>
+  <h2>Copia el modelo</h2>
+  <p class="en">Watch, repeat, then say it again as words disappear. Tap a hidden word to peek.</p>
+  <div id="dialog"></div>
+  <div class="row">
+    <button id="next">Siguiente línea</button>
+    <button id="hide">Oculta palabras</button>
+    <button id="restart" class="quiet">Empezar de nuevo</button>
+    <span class="en" id="level" style="margin:0"></span>
+  </div>
+</section>
+
+<section>
+  <h2>Circula y saluda</h2>
+  <p class="en">Stand up. Meet five classmates using all four phrases. Tap a circle for each person.</p>
+  <div class="count" id="count" aria-label="Personas"></div>
+  <p id="countMsg" class="en" aria-live="polite">0 de 5</p>
+  <div class="card">
+    <h2 style="font-size:22px">Ronda 2: nombre secreto</h2>
+    <p class="en">Get a new name, then meet three more people as that person.</p>
+    <p class="name" id="secret">?</p>
+    <div class="row center"><button id="draw">Dame un nombre</button></div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h2 style="font-size:22px">Ronda 3: presenta a tu compañero</h2>
+    <p class="en">In a group of four, say your partner's name for the group.</p>
+    <p style="font-size:26px;margin:0">Él / Ella se llama ______.</p>
+  </div>
+</section>
+
+<section>
+  <h2>En parejas, frente a la clase</h2>
+  <p class="en">Act out your introduction with a partner before time runs out.</p>
+  <div id="clock" role="timer">0:45</div>
+  <div class="row center">
+    <button id="start">Empezar</button>
+    <button id="reset" class="quiet">Reiniciar</button>
+  </div>
+  <div class="row center" id="lengths">
+    <button class="quiet" data-secs="30">30 s</button>
+    <button class="quiet" data-secs="45">45 s</button>
+    <button class="quiet" data-secs="60">60 s</button>
+  </div>
+  <div class="card">
+    <p><span class="who">A</span>¡Hola! ¿Cómo te llamas?</p>
+    <p><span class="who">B</span>Me llamo ______. ¿Y tú?</p>
+    <p><span class="who">A</span>Me llamo ______. Mucho gusto.</p>
+    <p><span class="who">B</span>Mucho gusto. ¡Adiós!</p>
+  </div>
+</section>
+
+</main>
+<footer>Dr. Rama · Weber State University</footer>
+<script>
+(() => {
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)]
+  const tabs = $$('nav button'), slides = $$('section')
+  const go = i => { slides.forEach((s, n) => s.classList.toggle('on', n === i)); tabs.forEach((t, n) => n === i ? t.setAttribute('aria-current', 'step') : t.removeAttribute('aria-current')) }
+  tabs.forEach((t, i) => t.onclick = () => go(i)); go(0)
+  $('#mode').onclick = e => e.target.setAttribute('aria-pressed', document.body.classList.toggle('dark'))
+
+  const say = text => {
+    if (!window.speechSynthesis) return
+    speechSynthesis.cancel()
+    const u = new SpeechSynthesisUtterance(text); u.lang = 'es-MX'; u.rate = .85
+    speechSynthesis.speak(u)
+  }
+  $$('[data-say]').forEach(b => b.onclick = () => say(b.dataset.say))
+  $$('[data-show]').forEach(b => b.onclick = () => { const p = b.closest('.card').querySelector('.mean'); p.textContent = p.textContent ? '' : p.dataset.en })
+
+  const lines = [['A', '¡Hola! ¿Cómo te llamas?'], ['B', 'Me llamo Sam. ¿Y tú?'], ['A', 'Me llamo Ana. Mucho gusto.'], ['B', 'Mucho gusto. ¡Adiós!']]
+  const box = $('#dialog')
+  lines.forEach(([who, text]) => {
+    const p = document.createElement('p'); p.className = 'line' + (who === 'B' ? ' b' : '')
+    p.innerHTML = '<span class="who">' + who + '</span>' + text.split(' ').map(w => '<span class="w">' + w + '</span>').join(' ')
+    box.append(p)
+  })
+  const rows = $$('.line'), words = $$('.w')
+  let shown = 0, level = 0
+  const names = ['Todo visible', 'Algunas ocultas', 'Casi todo oculto', 'Sin ayuda']
+  const mask = () => {
+    words.forEach((w, i) => { const on = level === 3 || (level === 2 && i % 3 !== 0) || (level === 1 && i % 3 === 1); w.classList.toggle('mask', on); w.classList.remove('peek') })
+    $('#level').textContent = names[level]
+  }
+  words.forEach(w => w.onclick = () => w.classList.toggle('peek'))
+  $('#next').onclick = () => { if (shown < rows.length) { rows[shown].classList.add('shown'); say(lines[shown][1]); shown++ } }
+  $('#hide').onclick = () => { rows.forEach(r => r.classList.add('shown')); shown = rows.length; level = (level + 1) % 4; mask() }
+  $('#restart').onclick = () => { rows.forEach(r => r.classList.remove('shown')); shown = 0; level = 0; mask() }
+  mask()
+
+  for (let i = 1; i <= 5; i++) {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = i; b.setAttribute('aria-pressed', 'false')
+    b.onclick = () => {
+      b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true')
+      const n = $$('#count [aria-pressed="true"]').length
+      $('#countMsg').textContent = n === 5 ? '¡Excelente! 5 de 5' : n + ' de 5'
+    }
+    $('#count').append(b)
+  }
+  const pool = ['Sofía', 'Mateo', 'Valentina', 'Santiago', 'Camila', 'Diego', 'Lucía', 'Alejandro', 'Isabela', 'Javier', 'Ximena', 'Joaquín']
+  $('#draw').onclick = () => { let n; do { n = pool[Math.floor(Math.random() * pool.length)] } while (n === $('#secret').textContent); $('#secret').textContent = n }
+
+  let length = 45, left = 45, timer = null, endAt = 0
+  const clock = $('#clock')
+  const paint = () => clock.textContent = Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0')
+  const stop = () => { clearInterval(timer); timer = null; $('#start').textContent = 'Empezar' }
+  const reset = () => { stop(); left = length; clock.classList.remove('done'); paint() }
+  $('#start').onclick = () => {
+    if (timer) { stop(); return }
+    if (!left) reset()
+    endAt = Date.now() + left * 1000; $('#start').textContent = 'Pausa'
+    timer = setInterval(() => {
+      left = Math.max(0, Math.ceil((endAt - Date.now()) / 1000)); paint()
+      if (!left) { stop(); clock.classList.add('done'); say('¡Tiempo!') }
+    }, 200)
+  }
+  $('#reset').onclick = reset
+  $$('[data-secs]').forEach(b => b.onclick = () => { length = +b.dataset.secs; reset() })
+})()
+</script>
+</body>
+</html>
