@@ -35,7 +35,11 @@
   header { padding: 32px 0 24px; border-bottom: 1px solid var(--line-soft); }
   .header-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; }
   .brand { display: flex; align-items: center; gap: 14px; }
-  .brand-mark { width: 44px; height: 44px; border-radius: 50%; background: var(--wsu); color: #FBF6EB; display: flex; align-items: center; justify-content: center; font-family: 'Fraunces', serif; font-weight: 900; font-size: 18px; font-variation-settings: "SOFT" 50; flex-shrink: 0; }
+  .brand-mark { width: 44px; height: 44px; flex-shrink: 0; }
+  .brand-mark img { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .brand-mark .brand-mark-reversed,
+  [data-theme="dark"] .brand-mark img:first-child { display: none; }
+  [data-theme="dark"] .brand-mark .brand-mark-reversed { display: block; }
   .brand-text { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-soft); line-height: 1.4; }
   .brand-text strong { color: var(--ink); font-weight: 500; }
   .theme-toggle { background: var(--bg-elevated); border: 1.5px solid var(--line); color: var(--ink); width: 44px; height: 44px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: transform 0.2s ease, background 0.2s ease; flex-shrink: 0; }
@@ -206,7 +210,7 @@ audio{width:min(100%,580px)}details{margin:16px 0}summary{cursor:pointer;font-we
 <header>
   <div class="header-row">
     <div class="brand">
-      <div class="brand-mark">W</div>
+      <span class="brand-mark"><img src="../../assets/branding/weber-state-w-shield.svg" alt=""><img class="brand-mark-reversed" src="../../assets/branding/weber-state-w-shield-reversed.svg" alt=""></span>
       <div class="brand-text"><strong>SPAN 2010</strong> · Third Semester Spanish<br>Weber State University</div>
     </div>
     <div class="header-actions">
