@@ -4,71 +4,27 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Módulo 3 — ¡Luces, cámara, acción! · SPAN 2010</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400;9..144,500;9..144,700;9..144,900&family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #F4EEE2; --bg-elevated: #FBF6EB;
-    --ink: #1F1A14; --ink-soft: #4F443A; --ink-faint: #8A7E70;
-    --accent: #B84A1F; --accent-soft: #EBC7B0; --accent-pale: #F5DDC9;
-    --secondary: #2A4D5E; --wsu: #492365;
-    --line: #1F1A14; --line-soft: #D8CFBC;
-    --correct: #2D6A4F; --incorrect: #B84A1F;
-    --shadow-paper: 0 1px 0 #D8CFBC, 0 8px 24px -12px rgba(31,26,20,0.15);
-    --shadow-lift: 0 2px 0 #1F1A14, 0 10px 30px -8px rgba(31,26,20,0.25);
-  }
-  [data-theme="dark"] {
-    --bg: #16120F; --bg-elevated: #1F1A16;
-    --ink: #F0E8D8; --ink-soft: #B5AB9A; --ink-faint: #7A7163;
-    --accent: #E07856; --accent-soft: #6B3525; --accent-pale: #3D2017;
-    --secondary: #6BA2B5; --wsu: #B292C9;
-    --line: #F0E8D8; --line-soft: #3A312A;
-    --correct: #6BB48E; --incorrect: #E07856;
-    --shadow-paper: 0 1px 0 #3A312A, 0 8px 24px -12px rgba(0,0,0,0.4);
-    --shadow-lift: 0 2px 0 #F0E8D8, 0 10px 30px -8px rgba(0,0,0,0.5);
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
-  body { background: var(--bg); color: var(--ink); font-family: 'Manrope', system-ui, sans-serif; font-size: 16px; line-height: 1.6; min-height: 100vh; transition: background-color 0.3s ease, color 0.3s ease; overflow-x: hidden; }
-  body::before { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.4; background-image: radial-gradient(circle at 20% 30%, var(--line-soft) 0.5px, transparent 0.5px), radial-gradient(circle at 80% 70%, var(--line-soft) 0.5px, transparent 0.5px); background-size: 40px 40px, 60px 60px; }
-  .container { max-width: 1180px; margin: 0 auto; padding: 0 clamp(16px,4vw,48px); position: relative; z-index: 1; }
-  header { padding: 32px 0 24px; border-bottom: 1px solid var(--line-soft); }
-  .header-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; }
-  .brand { display: flex; align-items: center; gap: 14px; }
-  .brand-mark { width: 44px; height: 44px; flex-shrink: 0; }
-  .brand-mark img { display: block; width: 100%; height: 100%; object-fit: contain; }
-  .brand-mark .brand-mark-reversed,
-  [data-theme="dark"] .brand-mark img:first-child { display: none; }
-  [data-theme="dark"] .brand-mark .brand-mark-reversed { display: block; }
-  .brand-text { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-soft); line-height: 1.4; }
-  .brand-text strong { color: var(--ink); font-weight: 500; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.6; min-height: 100vh; transition: background-color 0.3s ease, color 0.3s ease; overflow-x: hidden; }
   .theme-toggle { background: var(--bg-elevated); border: 1.5px solid var(--line); color: var(--ink); width: 44px; height: 44px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: transform 0.2s ease, background 0.2s ease; flex-shrink: 0; }
   .theme-toggle:hover { transform: rotate(15deg) scale(1.05); background: var(--accent-pale); }
   .theme-toggle svg { width: 20px; height: 20px; }
   .theme-toggle .sun { display: none; } .theme-toggle .moon { display: block; }
   [data-theme="dark"] .theme-toggle .sun { display: block; } [data-theme="dark"] .theme-toggle .moon { display: none; }
-  .title-block { padding: 36px 0 28px; }
-  .eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--accent); margin-bottom: 14px; display: flex; align-items: center; gap: 12px; }
-  .eyebrow::after { content: ''; flex: 1; height: 1px; background: var(--line-soft); max-width: 120px; }
-  h1.module-title { font-family: 'Fraunces', serif; font-weight: 500; font-variation-settings: "opsz" 144, "SOFT" 30; font-size: clamp(40px,7vw,84px); line-height: 0.95; letter-spacing: -0.02em; color: var(--ink); margin-bottom: 18px; }
-  h1.module-title em { font-style: italic; font-weight: 400; color: var(--accent); font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1; }
-  .module-subtitle { font-size: 17px; color: var(--ink-soft); max-width: 640px; line-height: 1.5; }
   .tabs { display: flex; margin: 32px 0 8px; border-bottom: 2px solid var(--line); overflow-x: auto; scrollbar-width: none; }
   .tabs::-webkit-scrollbar { display: none; }
-  .tab-btn { background: none; border: none; color: var(--ink-soft); font-family: 'Fraunces', serif; font-weight: 500; font-size: 19px; font-variation-settings: "opsz" 24, "SOFT" 20; padding: 14px 24px; cursor: pointer; position: relative; transition: color 0.2s ease; white-space: nowrap; display: flex; align-items: center; gap: 10px; }
-  .tab-btn .tab-num { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-faint); font-weight: 400; }
+  .tab-btn { background: none; border: none; color: var(--ink-soft); font-family: var(--serif); font-weight: 500; font-size: 19px; padding: 14px 24px; cursor: pointer; position: relative; transition: color 0.2s ease; white-space: nowrap; display: flex; align-items: center; gap: 10px; }
   .tab-btn:hover { color: var(--ink); } .tab-btn.active { color: var(--ink); }
-  .tab-btn.active .tab-num { color: var(--accent); }
-  .tab-btn.active::after { content: ''; position: absolute; bottom: -2px; left: 0; right: 0; height: 4px; background: var(--accent); }
   main { padding: 40px 0 80px; }
   .panel { display: none; animation: fadeIn 0.4s ease; } .panel.active { display: block; }
   @keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
   .section-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 24px; padding-bottom: 12px; border-bottom: 1px dashed var(--line-soft); }
-  .section-head h2 { font-family: 'Fraunces', serif; font-weight: 500; font-variation-settings: "opsz" 72, "SOFT" 40; font-size: clamp(28px,4vw,40px); letter-spacing: -0.01em; line-height: 1.1; }
-  .section-head .marker { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase; }
+  .section-head h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(28px,4vw,40px); letter-spacing: -0.01em; line-height: 1.1; }
+  .section-head .marker { font-family: var(--sans); font-size: 12px; color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase; }
   .pill-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px; }
-  .pill { background: var(--bg-elevated); border: 1.5px solid var(--line-soft); color: var(--ink-soft); padding: 8px 18px; border-radius: 24px; font-family: 'Manrope', sans-serif; font-weight: 500; font-size: 14px; cursor: pointer; transition: all 0.2s ease; }
+  .pill { background: var(--bg-elevated); border: 1.5px solid var(--line-soft); color: var(--ink-soft); padding: 8px 18px; border-radius: 24px; font-family: var(--sans); font-weight: 500; font-size: 14px; cursor: pointer; transition: all 0.2s ease; }
   .pill:hover { border-color: var(--line); color: var(--ink); } .pill.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
   .sub-panel { display: none; } .sub-panel.active { display: block; animation: fadeIn 0.3s ease; }
   .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px,1fr)); gap: 14px; }
@@ -78,84 +34,82 @@
   .card-face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; border: 1.5px solid var(--line); box-shadow: var(--shadow-paper); }
   .card-front { background: var(--bg-elevated); }
   .card-back { background: var(--ink); color: var(--bg); transform: rotateY(180deg); border-color: var(--ink); }
-  .card-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-faint); }
+  .card-label { font-family: var(--sans); font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-faint); }
   .card-back .card-label { opacity: 0.7; }
-  .card-word { font-family: 'Fraunces', serif; font-weight: 500; font-variation-settings: "opsz" 72, "SOFT" 50; font-size: 22px; line-height: 1.05; letter-spacing: -0.01em; }
-  .card-word em { font-style: italic; color: var(--accent); font-variation-settings: "opsz" 72, "SOFT" 100, "WONK" 1; }
+  .card-word { font-family: var(--serif); font-weight: 500; font-size: 22px; line-height: 1.05; letter-spacing: -0.01em; }
+  .card-word em { font-style: italic; color: var(--accent); }
   .card-back .card-word em { color: var(--accent-soft); }
   .card-hint { font-size: 11px; color: var(--ink-faint); font-style: italic; }
   .card-back .card-hint { color: var(--accent-soft); }
   .grammar-block { background: var(--bg-elevated); border: 1.5px solid var(--line); border-radius: 14px; padding: 28px; margin-bottom: 28px; box-shadow: var(--shadow-paper); }
-  .grammar-block h3 { font-family: 'Fraunces', serif; font-weight: 500; font-variation-settings: "opsz" 48, "SOFT" 30; font-size: 26px; margin-bottom: 8px; letter-spacing: -0.01em; }
+  .grammar-block h3 { font-family: var(--serif); font-weight: 500; font-size: 26px; margin-bottom: 8px; letter-spacing: -0.01em; }
   .grammar-block .lede { color: var(--ink-soft); font-size: 15px; margin-bottom: 20px; max-width: 640px; }
   .grammar-block p { color: var(--ink-soft); font-size: 15px; margin-bottom: 14px; max-width: 680px; }
   .grammar-block p:last-of-type { margin-bottom: 0; }
   .grammar-block strong { color: var(--ink); }
   .conj-table { background: var(--bg); border: 1.5px solid var(--line); border-radius: 12px; overflow: hidden; margin-bottom: 20px; }
   .conj-table table { width: 100%; border-collapse: collapse; }
-  .conj-table th { background: var(--ink); color: var(--bg); text-align: left; padding: 12px 16px; font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 500; }
+  .conj-table th { background: var(--ink); color: var(--bg); text-align: left; padding: 12px 16px; font-family: var(--sans); font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 500; }
   .conj-table td { padding: 13px 16px; border-top: 1px solid var(--line-soft); font-size: 16px; vertical-align: middle; }
-  .conj-table td:first-child { color: var(--ink-soft); font-style: italic; width: 26%; font-family: 'Fraunces', serif; }
-  .conj-table td:nth-child(2), .conj-table td:nth-child(3), .conj-table td:nth-child(4) { font-family: 'Fraunces', serif; font-weight: 500; font-size: 17px; }
+  .conj-table td:first-child { color: var(--ink-soft); font-style: italic; width: 26%; font-family: var(--serif); }
+  .conj-table td:nth-child(2), .conj-table td:nth-child(3), .conj-table td:nth-child(4) { font-family: var(--serif); font-weight: 500; font-size: 17px; }
   .conj-table.pairs td:nth-child(2) { color: var(--accent); }
   .tip-block { background: var(--accent-pale); border: 1.5px solid var(--accent); border-radius: 10px; padding: 16px 20px; margin-top: 20px; font-size: 14px; color: var(--ink-soft); }
   .tip-block strong { color: var(--ink); }
   .practice-block { background: var(--accent-pale); border: 1.5px solid var(--accent); border-radius: 14px; padding: 24px; margin-top: 24px; }
   .practice-q { margin-bottom: 18px; padding-bottom: 18px; border-bottom: 1px dashed var(--line-soft); }
   .practice-q:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
-  .practice-prompt { font-size: 16px; margin-bottom: 12px; font-family: 'Fraunces', serif; font-style: italic; }
+  .practice-prompt { font-size: 16px; margin-bottom: 12px; font-family: var(--serif); font-style: italic; }
   .practice-prompt .blank { display: inline-block; min-width: 100px; border-bottom: 2px solid var(--accent); margin: 0 4px; }
   .practice-options { display: flex; flex-wrap: wrap; gap: 8px; }
-  .opt-btn { background: var(--bg-elevated); border: 1.5px solid var(--line); color: var(--ink); padding: 8px 16px; border-radius: 8px; font-family: 'Fraunces', serif; font-style: italic; font-size: 15px; cursor: pointer; transition: all 0.15s ease; }
+  .opt-btn { background: var(--bg-elevated); border: 1.5px solid var(--line); color: var(--ink); padding: 8px 16px; border-radius: 8px; font-family: var(--serif); font-style: italic; font-size: 15px; cursor: pointer; transition: all 0.15s ease; }
   .opt-btn:hover { background: var(--ink); color: var(--bg); }
-  .opt-btn.correct { background: var(--correct); color: #FBF6EB; border-color: var(--correct); }
-  .opt-btn.incorrect { background: var(--incorrect); color: #FBF6EB; border-color: var(--incorrect); opacity: 0.7; }
+  .opt-btn.correct { background: var(--correct); color: var(--on-status); border-color: var(--correct); }
+  .opt-btn.incorrect { background: var(--incorrect); color: var(--on-status); border-color: var(--incorrect); opacity: 0.7; }
   .opt-btn:disabled { cursor: default; }
   .opt-btn:disabled:hover { background: var(--bg-elevated); color: var(--ink); }
-  .opt-btn.correct:disabled, .opt-btn.correct:disabled:hover { background: var(--correct); color: #FBF6EB; }
-  .opt-btn.incorrect:disabled, .opt-btn.incorrect:disabled:hover { background: var(--incorrect); color: #FBF6EB; }
+  .opt-btn.correct:disabled, .opt-btn.correct:disabled:hover { background: var(--correct); color: var(--on-status); }
+  .opt-btn.incorrect:disabled, .opt-btn.incorrect:disabled:hover { background: var(--incorrect); color: var(--on-status); }
   .listen-intro { background: var(--bg-elevated); border-left: 3px solid var(--secondary); padding: 18px 22px; border-radius: 4px; margin-bottom: 28px; font-size: 14px; color: var(--ink-soft); }
   .listen-intro strong { color: var(--ink); }
   .listen-exercise { background: var(--bg-elevated); border: 1.5px solid var(--line); border-radius: 14px; padding: 28px; margin-bottom: 24px; box-shadow: var(--shadow-paper); }
   .listen-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 20px; }
-  .listen-head h3 { font-family: 'Fraunces', serif; font-weight: 500; font-size: 22px; font-variation-settings: "opsz" 36, "SOFT" 40; }
-  .listen-counter { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--ink-faint); background: var(--bg); padding: 4px 10px; border-radius: 6px; border: 1px solid var(--line-soft); white-space: nowrap; }
-  .play-btn { background: var(--accent); color: #FBF6EB; border: 1.5px solid var(--accent); border-radius: 12px; padding: 14px 24px; font-family: 'Manrope', sans-serif; font-weight: 600; font-size: 15px; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; transition: transform 0.15s ease, background 0.15s ease; margin-bottom: 18px; }
+  .listen-head h3 { font-family: var(--serif); font-weight: 500; font-size: 22px; }
+  .listen-counter { font-family: var(--sans); font-size: 12px; color: var(--ink-faint); background: var(--bg); padding: 4px 10px; border-radius: 6px; border: 1px solid var(--line-soft); white-space: nowrap; }
+  .play-btn { background: var(--accent); color: var(--on-status); border: 1.5px solid var(--accent); border-radius: 12px; padding: 14px 24px; font-family: var(--sans); font-weight: 600; font-size: 15px; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; transition: transform 0.15s ease, background 0.15s ease; margin-bottom: 18px; }
   .play-btn:hover { transform: translate(-1px,-1px); box-shadow: 0 2px 0 var(--ink); }
   .play-btn:active { transform: translate(1px,1px); box-shadow: none; }
   .play-btn.speaking { background: var(--secondary); border-color: var(--secondary); }
   .play-btn svg { width: 16px; height: 16px; }
   .listen-options { display: grid; grid-template-columns: repeat(auto-fit,minmax(140px,1fr)); gap: 10px; margin-bottom: 16px; }
   .listen-options.cols-2 { grid-template-columns: repeat(2,1fr); max-width: 500px; }
-  .listen-opt { background: var(--bg); border: 1.5px solid var(--line); color: var(--ink); padding: 14px 16px; border-radius: 10px; font-family: 'Fraunces', serif; font-style: italic; font-size: 15px; cursor: pointer; transition: all 0.15s ease; text-align: center; }
+  .listen-opt { background: var(--bg); border: 1.5px solid var(--line); color: var(--ink); padding: 14px 16px; border-radius: 10px; font-family: var(--serif); font-style: italic; font-size: 15px; cursor: pointer; transition: all 0.15s ease; text-align: center; }
   .listen-opt:hover { background: var(--ink); color: var(--bg); transform: translate(-1px,-1px); }
-  .listen-opt.correct { background: var(--correct); color: #FBF6EB; border-color: var(--correct); }
-  .listen-opt.incorrect { background: var(--incorrect); color: #FBF6EB; border-color: var(--incorrect); opacity: 0.6; }
+  .listen-opt.correct { background: var(--correct); color: var(--on-status); border-color: var(--correct); }
+  .listen-opt.incorrect { background: var(--incorrect); color: var(--on-status); border-color: var(--incorrect); opacity: 0.6; }
   .listen-opt:disabled { cursor: default; }
   .listen-opt:disabled:hover { transform: none; }
   .listen-opt:disabled:hover:not(.correct):not(.incorrect) { background: var(--bg); color: var(--ink); }
-  .feedback { font-family: 'Fraunces', serif; font-style: italic; font-size: 16px; padding: 14px 18px; border-radius: 8px; margin-top: 12px; display: none; }
+  .feedback { font-family: var(--serif); font-style: italic; font-size: 16px; padding: 14px 18px; border-radius: 8px; margin-top: 12px; display: none; }
   .feedback.show { display: block; animation: fadeIn 0.3s ease; }
   .feedback.correct { background: rgba(45,106,79,0.1); color: var(--correct); border-left: 3px solid var(--correct); }
   .feedback.incorrect { background: var(--accent-pale); color: var(--accent); border-left: 3px solid var(--accent); }
   .feedback strong { font-weight: 700; font-style: normal; }
-  .next-btn { background: var(--ink); color: var(--bg); border: 1.5px solid var(--ink); border-radius: 10px; padding: 12px 22px; font-family: 'Manrope', sans-serif; font-weight: 600; font-size: 14px; cursor: pointer; margin-top: 12px; transition: transform 0.15s ease; }
+  .next-btn { background: var(--ink); color: var(--bg); border: 1.5px solid var(--ink); border-radius: 10px; padding: 12px 22px; font-family: var(--sans); font-weight: 600; font-size: 14px; cursor: pointer; margin-top: 12px; transition: transform 0.15s ease; }
   .next-btn:hover { transform: translate(-1px,-1px); box-shadow: 0 2px 0 var(--accent); }
   .next-btn:disabled { opacity: 0.4; cursor: default; }
   .progress-bar { height: 4px; background: var(--line-soft); border-radius: 2px; overflow: hidden; margin-bottom: 20px; }
   .progress-fill { height: 100%; background: var(--accent); transition: width 0.4s ease; width: 0%; }
   .done-message { text-align: center; padding: 32px 20px; background: var(--accent-pale); border-radius: 12px; border: 1.5px solid var(--accent); display: none; }
   .done-message.show { display: block; animation: fadeIn 0.4s ease; }
-  .done-message h4 { font-family: 'Fraunces', serif; font-style: italic; font-size: 28px; color: var(--accent); margin-bottom: 8px; }
+  .done-message h4 { font-family: var(--serif); font-style: italic; font-size: 28px; color: var(--accent); margin-bottom: 8px; }
   .done-message p { color: var(--ink-soft); margin-bottom: 16px; }
-  .done-message .score { font-family: 'Fraunces', serif; font-weight: 700; font-size: 22px; color: var(--ink); margin-bottom: 16px; }
-  .voice-notice { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-faint); margin-top: 16px; font-style: italic; }
-  footer { border-top: 1px solid var(--line-soft); padding: 24px 0; color: var(--ink-faint); font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  .done-message .score { font-family: var(--serif); font-weight: 700; font-size: 22px; color: var(--ink); margin-bottom: 16px; }
+  .voice-notice { font-family: var(--sans); font-size: 11px; color: var(--ink-faint); margin-top: 16px; font-style: italic; }
   @media (max-width: 720px) {
     .grammar-block { padding: 20px; }
     .listen-exercise { padding: 20px; }
     .tab-btn { padding: 12px 14px; font-size: 17px; }
-    .tab-btn .tab-num { display: none; }
     .conj-table td:first-child { width: 34%; }
   }
 
@@ -167,37 +121,35 @@
   .fs-toggle.is-full .fs-enter { display: none; } .fs-toggle.is-full .fs-exit { display: block; }
   .fs-toggle[hidden] { display: none; }
 </style>
+<link rel="stylesheet" href="../assets/w-design-interactive.css">
 </head>
 <body>
-<div class="container">
-<header>
-  <div class="header-row">
-    <div class="brand">
-      <span class="brand-mark"><img src="../../assets/branding/weber-state-w-shield.svg" alt=""><img class="brand-mark-reversed" src="../../assets/branding/weber-state-w-shield-reversed.svg" alt=""></span>
-      <div class="brand-text"><strong>SPAN 2010</strong> · Third Semester Spanish<br>Weber State University</div>
+<header class="hero">
+  <div class="container hero-inner">
+    <img class="hero-shield" src="../../assets/branding/weber-state-w-shield-reversed.svg" alt="Weber State University">
+    <div>
+      <p class="hero-course">SPAN 2010 · Módulo 3</p>
+      <h1>¡Luces, cámara, acción!</h1>
+      <p class="module-subtitle">Technology and entertainment vocabulary (<em>la tecnología</em>, <em>el entretenimiento</em>), the imperfect tense — regular verbs plus the three irregulars <em>ser</em>, <em>ir</em>, and <em>ver</em> — and indefinite and negative expressions.</p>
     </div>
     <div class="header-actions">
-    <button class="fs-toggle" id="fsToggle" type="button" aria-label="Enter fullscreen" title="Fullscreen">
+      <button class="fs-toggle" id="fsToggle" type="button" aria-label="Enter fullscreen" title="Fullscreen">
         <svg class="fs-enter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5"/></svg>
         <svg class="fs-exit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h5V3M21 8h-5V3M3 16h5v5M21 16h-5v5"/></svg>
       </button>
-    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
       <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
       <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
     </button>
     </div>
   </div>
-  <div class="title-block">
-    <div class="eyebrow">Módulo 3 · Module Three</div>
-    <h1 class="module-title">¡Luces, <em>cámara</em>, acción!</h1>
-    <p class="module-subtitle">Technology and entertainment vocabulary (<em>la tecnología</em>, <em>el entretenimiento</em>), the imperfect tense — regular verbs plus the three irregulars <em>ser</em>, <em>ir</em>, and <em>ver</em> — and indefinite and negative expressions.</p>
-  </div>
 </header>
+<div class="container lesson">
 
 <nav class="tabs" role="tablist">
-  <button class="tab-btn active" data-tab="vocab" role="tab"><span class="tab-num">01</span> Vocabulario</button>
-  <button class="tab-btn" data-tab="grammar" role="tab"><span class="tab-num">02</span> Gramática</button>
-  <button class="tab-btn" data-tab="listen" role="tab"><span class="tab-num">03</span> Audición</button>
+  <button class="tab-btn active" data-tab="vocab" role="tab">Vocabulario</button>
+  <button class="tab-btn" data-tab="grammar" role="tab">Gramática</button>
+  <button class="tab-btn" data-tab="listen" role="tab">Audición</button>
 </nav>
 
 <main>
@@ -363,11 +315,11 @@
 </section>
 </main>
 
-<footer>
-  <div>SPAN 2010 · Módulo 3</div>
-  <div>Paul Rama, PhD · paulrama@weber.edu</div>
-</footer>
 </div>
+<footer class="course-footer">
+  <div class="container"><p>Paul Rama, PhD · paulrama@weber.edu</p></div>
+</footer>
+
 
 <script>
 // ---------- Theme toggle ----------
