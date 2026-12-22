@@ -529,5 +529,20 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-say]
   document.addEventListener('webkitfullscreenchange', sync);
 })();
 </script>
+<script>
+// Add at the end of the existing Module 1 lesson script, after its tab and pill listeners.
+(() => {
+  const [tab, topic] = (new URLSearchParams(location.search).get("review") || "").split("/");
+  const panel = document.getElementById("panel-" + tab);
+  if (!panel) return;
+  const tabButton = [...document.querySelectorAll(".tab-btn")].find(button => button.dataset.tab === tab);
+  const pill = [...panel.querySelectorAll(".pill")].find(button => button.dataset.sub === topic);
+  if (!tabButton || !pill) return;
+  tabButton.click();
+  pill.click();
+  const section = document.getElementById("sub-" + topic);
+  if (section) section.scrollIntoView({block: "start"});
+})();
+</script>
 </body>
 </html>
