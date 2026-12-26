@@ -113,15 +113,15 @@ h1{color:var(--red)}
 <div class="dialogue-layout">
 <div class="card">
 <ol class="dialogue" id="dialogue">
-<li><b>Ventanilla</b> Buenas tardes. ¿Qué le damos?</li>
-<li hidden><b>Cliente</b> ¿Me da dos tacos de asada, por favor?</li>
-<li hidden><b>Ventanilla</b> Claro. ¿Con todo?</li>
-<li hidden><b>Cliente</b> Sin cebolla, por favor. ¿Me pone la salsa aparte?</li>
-<li hidden><b>Ventanilla</b> Sí. ¿Para aquí o para llevar?</li>
-<li hidden><b>Cliente</b> Para llevar, por favor. ¿Cuánto es?</li>
-<li hidden><b>Ventanilla</b> Son seis dólares.</li>
-<li hidden><b>Cliente</b> ¿Aceptan tarjeta?</li>
-<li hidden><b>Ventanilla</b> Sí. Su número de pedido es el diecisiete.</li>
+<li><b>Ventanilla</b> Buenas tardes. ¿Qué le damos? <button type="button" class="dialogue-play" data-recording="audio/elevenlabs-dialogue-01.m4a" aria-label="Escuchar a Ventanilla, línea 1">Escuchar</button></li>
+<li hidden><b>Cliente</b> ¿Me da dos tacos de asada, por favor? <button type="button" class="dialogue-play" data-recording="audio/elevenlabs-dialogue-02.m4a" aria-label="Escuchar a Cliente, línea 2">Escuchar</button></li>
+<li hidden><b>Ventanilla</b> Claro. ¿Con todo? <button type="button" class="dialogue-play" data-recording="audio/elevenlabs-dialogue-03.m4a" aria-label="Escuchar a Ventanilla, línea 3">Escuchar</button></li>
+<li hidden><b>Cliente</b> Sin cebolla, por favor. ¿Me pone la salsa aparte? <button type="button" class="dialogue-play" data-recording="audio/elevenlabs-dialogue-04.m4a" aria-label="Escuchar a Cliente, línea 4">Escuchar</button></li>
+<li hidden><b>Ventanilla</b> Sí. ¿Para aquí o para llevar? <button type="button" class="dialogue-play" data-recording="audio/elevenlabs-dialogue-05.m4a" aria-label="Escuchar a Ventanilla, línea 5">Escuchar</button></li>
+<li hidden><b>Cliente</b> Para llevar, por favor. ¿Cuánto es? <button type="button" class="dialogue-play" data-recording="audio/elevenlabs-dialogue-06.m4a" aria-label="Escuchar a Cliente, línea 6">Escuchar</button></li>
+<li hidden><b>Ventanilla</b> Son seis dólares. <button type="button" class="dialogue-play" data-recording="audio/elevenlabs-dialogue-07.m4a" aria-label="Escuchar a Ventanilla, línea 7">Escuchar</button></li>
+<li hidden><b>Cliente</b> ¿Aceptan tarjeta? <button type="button" class="dialogue-play" data-recording="audio/elevenlabs-dialogue-08.m4a" aria-label="Escuchar a Cliente, línea 8">Escuchar</button></li>
+<li hidden><b>Ventanilla</b> Sí. Su número de pedido es el diecisiete. <button type="button" class="dialogue-play" data-recording="audio/elevenlabs-dialogue-09.m4a" aria-label="Escuchar a Ventanilla, línea 9">Escuchar</button></li>
 </ol>
 <div class="actions" id="dialogueControls"><button class="primary" type="button" id="reveal">Mostrar siguiente línea</button><button type="button" id="resetDialogue">Reiniciar diálogo</button><span class="small" id="revealStatus" role="status">1 de 9 líneas</span></div>
 </div>
@@ -167,6 +167,7 @@ h1{color:var(--red)}
 <span class="small keys" lang="en">Use ← and → to navigate</span>
 </footer>
 </div>
+<script src="../../assets/recorded-speech.js"></script>
 <script>
 const byId = id => document.getElementById(id);
 const slides = [...document.querySelectorAll('main > section')];
@@ -175,6 +176,7 @@ const next = byId('next');
 const jump = byId('jump');
 let current = 0;
 function showSlide(index, focusHeading = true) {
+  recordedSpeech.stop();
   current = Math.max(0, Math.min(index, slides.length - 1));
   slides.forEach((slide, i) => { slide.hidden = i !== current; });
   previous.disabled = current === 0;
@@ -307,6 +309,7 @@ reveal.addEventListener('click', () => {
   dialogueLines[revealed - 1].scrollIntoView({block:'nearest'});
 });
 byId('resetDialogue').addEventListener('click', () => {
+  recordedSpeech.stop();
   revealed = 1;
   showDialogue();
   reveal.focus();
@@ -340,6 +343,14 @@ fullscreen.addEventListener('click', async () => {
   syncFullscreen();
 });
 document.addEventListener('fullscreenchange', syncFullscreen);
+</script>
+<script>
+document.querySelectorAll('.dialogue-play').forEach(button => {
+  const status = document.createElement('span');
+  status.setAttribute('role', 'status');
+  button.after(status);
+  button.addEventListener('click', () => recordedSpeech.play(button.dataset.recording, button, status));
+});
 </script>
 </body>
 </html>

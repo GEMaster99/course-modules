@@ -376,7 +376,7 @@
       <div class="done-message" id="cambioDone"><h4>¡Excelente!</h4><div class="score" id="cambioScore"></div><p>Ya distingues ponerse, volverse, hacerse/llegar a ser y darse cuenta de.</p><button class="next-btn" id="cambioReset">Empezar otra vez</button></div>
     </div>
   </div>
-  <p class="voice-notice">ⓘ Si no escuchas nada, prueba en Chrome, Edge o Safari — normalmente incluyen voces en español.</p>
+  <p class="voice-notice">Spanish voices by ElevenLabs.</p>
 </section>
 </main>
 
@@ -386,6 +386,7 @@
 </footer>
 
 
+<script src="../assets/recorded-speech.js"></script>
 <script>
 // ===== Theme toggle =====
 const themeToggle = document.getElementById('themeToggle');
@@ -402,7 +403,7 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
     document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === `panel-${btn.dataset.tab}`));
-    window.speechSynthesis && window.speechSynthesis.cancel();
+    recordedSpeech.stop();
   });
 });
 document.querySelectorAll('.panel').forEach(panel => {
@@ -410,7 +411,7 @@ document.querySelectorAll('.panel').forEach(panel => {
     pill.addEventListener('click', () => {
       panel.querySelectorAll('.pill').forEach(p => p.classList.toggle('active', p === pill));
       panel.querySelectorAll('.sub-panel').forEach(sp => sp.classList.toggle('active', sp.id === `sub-${pill.dataset.sub}`));
-      window.speechSynthesis && window.speechSynthesis.cancel();
+      recordedSpeech.stop();
     });
   });
 });
@@ -517,30 +518,6 @@ practiceBlock.addEventListener('click', e => {
   fb.innerHTML = oi === q.correct ? `✓ ${q.explain}` : `The answer is <strong>${q.options[q.correct]}</strong>. ${q.explain}`;
 });
 
-// ===== TTS setup =====
-let spanishVoice = null;
-function pickSpanishVoice() {
-  const voices = window.speechSynthesis.getVoices();
-  for (const lang of ['es-MX','es-US','es-419','es-CO','es-AR','es-ES','es']) {
-    const v = voices.find(v => v.lang === lang || v.lang.toLowerCase().startsWith(lang.toLowerCase()));
-    if (v) return v;
-  }
-  return voices.find(v => v.lang.toLowerCase().startsWith('es')) || null;
-}
-if ('speechSynthesis' in window) {
-  spanishVoice = pickSpanishVoice();
-  window.speechSynthesis.onvoiceschanged = () => { spanishVoice = pickSpanishVoice(); };
-}
-function speak(text, btn) {
-  if (!('speechSynthesis' in window)) return;
-  window.speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = 'es-MX'; u.rate = 0.88; u.pitch = 1;
-  if (spanishVoice) u.voice = spanishVoice;
-  if (btn) { btn.classList.add('speaking'); u.onend = u.onerror = () => btn.classList.remove('speaking'); }
-  window.speechSynthesis.speak(u);
-}
-
 // ===== buildExercise factory =====
 function buildExercise(config) {
   let idx = 0, score = 0, answered = false;
@@ -567,7 +544,7 @@ function buildExercise(config) {
       b.addEventListener('click', () => handleAnswer(i, b));
       optionsEl.appendChild(b);
     });
-    setTimeout(() => speak(config.getAudio(q), playBtn), 250);
+
   }
   function handleAnswer(selected, btn) {
     if (answered) return;
@@ -581,8 +558,21 @@ function buildExercise(config) {
     else { btn.classList.add('incorrect'); feedbackEl.className = 'feedback incorrect show'; feedbackEl.innerHTML = `The answer is <strong>${q.options[ci]}</strong>. ${q.hint||''}`; }
     nextBtn.disabled = false;
   }
-  playBtn.addEventListener('click', () => speak(config.getAudio(config.questions[idx]), playBtn));
-  nextBtn.addEventListener('click', () => { idx++; idx >= config.questions.length ? finish() : render(); });
+  const audioStatus = document.createElement('p');
+  audioStatus.setAttribute('role', 'status');
+  playBtn.after(audioStatus);
+  const playCurrent = () => recordedSpeech.play(config.questions[idx].recording, playBtn, audioStatus);
+  playBtn.addEventListener('click', playCurrent);
+  nextBtn.addEventListener('click', () => {
+    recordedSpeech.stop();
+    audioStatus.textContent = '';
+    idx++;
+    if (idx >= config.questions.length) finish();
+    else {
+      render();
+      playCurrent();
+    }
+  });
   function finish() {
     progressEl.style.width = '100%';
     root.querySelectorAll('.listen-head,.progress-bar,.play-btn,.listen-options,.feedback,.next-btn').forEach(el => el.style.display='none');
@@ -590,6 +580,8 @@ function buildExercise(config) {
     scoreEl.textContent = `${score} / ${config.questions.length}`;
   }
   resetBtn.addEventListener('click', () => {
+    recordedSpeech.stop();
+    audioStatus.textContent = '';
     idx = 0; score = 0; answered = false;
     doneEl.classList.remove('show');
     root.querySelectorAll('.listen-head,.progress-bar,.play-btn,.listen-options,.feedback,.next-btn').forEach(el => el.style.display='');
@@ -601,28 +593,28 @@ function buildExercise(config) {
 
 // ===== Listening data =====
 const viajeQuestions = [
-  { audio: 'Fuimos a Cancún y estuvimos allí una semana.', options: ['We went to Cancún and stayed a week.','We are going to Cancún for a week.','We went to Cancún and stayed a month.',"We're staying in Cancún now."], correct: 0, hint: '<em>Fuimos</em> (ir) + <em>estuvimos</em> (estar) — dos pretéritos irregulares juntos.' },
-  { audio: 'Perdí el vuelo porque llegué tarde al aeropuerto.', options: ['I missed the flight because I arrived late to the airport.','I caught the flight because I arrived early.','I lost my passport at the airport.','I missed the bus because I woke up late.'], correct: 0, hint: '<em>Perder el vuelo</em> = to miss the flight.' },
-  { audio: 'Mis padres hicieron un viaje a Argentina el año pasado.', options: ['My parents took a trip to Argentina last year.','My parents are taking a trip to Argentina this year.','My parents made a reservation in Argentina.','My parents lived in Argentina last year.'], correct: 0, hint: '<em>Hicieron</em> viene de <em>hacer</em>: <em>hacer un viaje</em> = to take a trip.' },
-  { audio: 'Subimos al tren, pero mi hermano se bajó en la estación equivocada.', options: ['We got on the train, but my brother got off at the wrong station.','We got on the bus, but my brother missed it.','We got on the train and my brother fell asleep.','We waited for the train, but my brother left.'], correct: 0, hint: '<em>Subir al tren</em> = to get on the train; <em>bajarse</em> = to get off.' },
-  { audio: 'Perdimos el autobús porque el conductor salió cinco minutos antes.', options: ['We missed the bus because the driver left five minutes early.','We caught the bus because the driver waited five minutes.','We missed the train because it arrived early.','The driver missed us at the bus stop.'], correct: 0, hint: '<em>Perder el autobús</em> = to miss the bus; <em>el conductor</em> = the driver.' },
-  { audio: 'Facturamos el equipaje y luego abordamos el avión.', options: ['We checked our luggage and then boarded the plane.','We packed our suitcase and then landed.','We lost our luggage and then boarded the plane.','We bought our luggage and then took off.'], correct: 0, hint: '<em>Facturar el equipaje</em> = to check luggage; <em>abordar</em> = to board.' }
+  { audio: 'Fuimos a Cancún y estuvimos allí una semana.', recording: 'audio/elevenlabs-quiz-01.m4a', options: ['We went to Cancún and stayed a week.','We are going to Cancún for a week.','We went to Cancún and stayed a month.',"We're staying in Cancún now."], correct: 0, hint: '<em>Fuimos</em> (ir) + <em>estuvimos</em> (estar) — dos pretéritos irregulares juntos.' },
+  { audio: 'Perdí el vuelo porque llegué tarde al aeropuerto.', recording: 'audio/elevenlabs-quiz-02.m4a', options: ['I missed the flight because I arrived late to the airport.','I caught the flight because I arrived early.','I lost my passport at the airport.','I missed the bus because I woke up late.'], correct: 0, hint: '<em>Perder el vuelo</em> = to miss the flight.' },
+  { audio: 'Mis padres hicieron un viaje a Argentina el año pasado.', recording: 'audio/elevenlabs-quiz-03.m4a', options: ['My parents took a trip to Argentina last year.','My parents are taking a trip to Argentina this year.','My parents made a reservation in Argentina.','My parents lived in Argentina last year.'], correct: 0, hint: '<em>Hicieron</em> viene de <em>hacer</em>: <em>hacer un viaje</em> = to take a trip.' },
+  { audio: 'Subimos al tren, pero mi hermano se bajó en la estación equivocada.', recording: 'audio/elevenlabs-quiz-04.m4a', options: ['We got on the train, but my brother got off at the wrong station.','We got on the bus, but my brother missed it.','We got on the train and my brother fell asleep.','We waited for the train, but my brother left.'], correct: 0, hint: '<em>Subir al tren</em> = to get on the train; <em>bajarse</em> = to get off.' },
+  { audio: 'Perdimos el autobús porque el conductor salió cinco minutos antes.', recording: 'audio/elevenlabs-quiz-05.m4a', options: ['We missed the bus because the driver left five minutes early.','We caught the bus because the driver waited five minutes.','We missed the train because it arrived early.','The driver missed us at the bus stop.'], correct: 0, hint: '<em>Perder el autobús</em> = to miss the bus; <em>el conductor</em> = the driver.' },
+  { audio: 'Facturamos el equipaje y luego abordamos el avión.', recording: 'audio/elevenlabs-quiz-06.m4a', options: ['We checked our luggage and then boarded the plane.','We packed our suitcase and then landed.','We lost our luggage and then boarded the plane.','We bought our luggage and then took off.'], correct: 0, hint: '<em>Facturar el equipaje</em> = to check luggage; <em>abordar</em> = to board.' }
 ];
 const aeroQuestions = [
-  { audio: 'Su vuelo sale de la puerta doce a las tres y media.', options: ['Puerta 12, 3:30','Puerta 2, 3:30','Puerta 12, 3:13','Puerta 21, 3:30'], correct: 0, hint: '<em>Puerta doce</em> = gate 12; <em>tres y media</em> = 3:30.' },
-  { audio: 'Tiene un asiento de ventana en la fila veinte.', options: ['Window seat, row 20','Aisle seat, row 20','Window seat, row 12','Middle seat, row 20'], correct: 0, hint: '<em>Asiento de ventana</em> = window seat.' },
-  { audio: 'El vuelo directo a Madrid dura ocho horas.', options: ['8 hours, direct flight','8 hours, one stopover','18 hours, direct flight','4 hours, direct flight'], correct: 0, hint: '<em>Vuelo directo</em> = nonstop; <em>dura ocho horas</em> = lasts 8 hours.' },
-  { audio: 'Necesita mostrar el pasaporte y la tarjeta de embarcación en la puerta.', options: ['Passport and boarding pass','Passport and visa','Boarding pass and ticket only','Passport and luggage tag'], correct: 0, hint: '<em>La tarjeta de embarcación</em> = boarding pass.' },
-  { audio: 'El asistente de vuelo dijo que hay turbulencia.', options: ['The flight attendant said there is turbulence.','The pilot said there is a delay.','The flight attendant said the flight is full.','The pilot said to fasten seatbelts for landing.'], correct: 0, hint: '<em>El/la asistente de vuelo</em> = the flight attendant (not the pilot).' },
-  { audio: 'Pasamos por aduanas y luego recogimos el equipaje.', options: ['We went through customs and then picked up our luggage.','We checked our luggage and then went through customs.','Customs lost our luggage.','We went through customs and missed our luggage.'], correct: 0, hint: '<em>Pasar por aduanas</em> = to go through customs; <em>recoger el equipaje</em> = to claim your luggage.' }
+  { audio: 'Su vuelo sale de la puerta doce a las tres y media.', recording: 'audio/elevenlabs-quiz-07.m4a', options: ['Puerta 12, 3:30','Puerta 2, 3:30','Puerta 12, 3:13','Puerta 21, 3:30'], correct: 0, hint: '<em>Puerta doce</em> = gate 12; <em>tres y media</em> = 3:30.' },
+  { audio: 'Tiene un asiento de ventana en la fila veinte.', recording: 'audio/elevenlabs-quiz-08.m4a', options: ['Window seat, row 20','Aisle seat, row 20','Window seat, row 12','Middle seat, row 20'], correct: 0, hint: '<em>Asiento de ventana</em> = window seat.' },
+  { audio: 'El vuelo directo a Madrid dura ocho horas.', recording: 'audio/elevenlabs-quiz-09.m4a', options: ['8 hours, direct flight','8 hours, one stopover','18 hours, direct flight','4 hours, direct flight'], correct: 0, hint: '<em>Vuelo directo</em> = nonstop; <em>dura ocho horas</em> = lasts 8 hours.' },
+  { audio: 'Necesita mostrar el pasaporte y la tarjeta de embarcación en la puerta.', recording: 'audio/elevenlabs-quiz-10.m4a', options: ['Passport and boarding pass','Passport and visa','Boarding pass and ticket only','Passport and luggage tag'], correct: 0, hint: '<em>La tarjeta de embarcación</em> = boarding pass.' },
+  { audio: 'El asistente de vuelo dijo que hay turbulencia.', recording: 'audio/elevenlabs-quiz-11.m4a', options: ['The flight attendant said there is turbulence.','The pilot said there is a delay.','The flight attendant said the flight is full.','The pilot said to fasten seatbelts for landing.'], correct: 0, hint: '<em>El/la asistente de vuelo</em> = the flight attendant (not the pilot).' },
+  { audio: 'Pasamos por aduanas y luego recogimos el equipaje.', recording: 'audio/elevenlabs-quiz-12.m4a', options: ['We went through customs and then picked up our luggage.','We checked our luggage and then went through customs.','Customs lost our luggage.','We went through customs and missed our luggage.'], correct: 0, hint: '<em>Pasar por aduanas</em> = to go through customs; <em>recoger el equipaje</em> = to claim your luggage.' }
 ];
 const cambioQuestions = [
-  { audio: 'Mi hermano se puso muy nervioso antes de volar.', options: ['He got very nervous before flying (sudden, effortless reaction).','He became a pilot before flying.','He realized he was nervous before flying.','He got sick before flying.'], correct: 0, hint: '<em>Ponerse</em> + adjetivo = a sudden, effortless emotional or physical reaction.' },
-  { audio: 'Se puso enfermo después de trasnochar demasiado.', options: ['He got sick after staying up too late (sudden physical reaction).','He became a doctor after studying medicine.','He realized he was sick.','He turned pale after the flight.'], correct: 0, hint: 'Ejemplo directo del Study Plan: <em>ponerse</em> para un cambio físico repentino.' },
-  { audio: 'Mi perro se vuelve loco con el olor a comida.', options: ['My dog goes crazy over the smell of food (involuntary transformation).','My dog becomes a chef when he smells food.','My dog realizes there is food nearby.','My dog gets nervous around food.'], correct: 0, hint: '<em>Volverse</em> = a sudden, extreme, involuntary transformation — does not have to be a person.' },
-  { audio: 'Llegó a ser muy famoso en su tiempo.', options: ['He became very famous in his time (long-term, through effort).','He got famous overnight, by surprise.','He realized he was famous.','He turned pale when he became famous.'], correct: 0, hint: '<em>Llegar a ser</em> = a long-term change that takes effort — usually described as a completed past action.' },
-  { audio: 'Pasó a ser el heredero de toda la fortuna.', options: ['He became the heir to the entire fortune (long-term, gradual outcome).','He realized he was the heir.','He suddenly panicked about the fortune.','He gave away his fortune.'], correct: 0, hint: '<em>Pasar a ser</em> is a synonym of <em>llegar a ser</em> / <em>hacerse</em> — long-term change, usually completed.' },
-  { audio: 'Dejé mi pasaporte en el hotel y solo me di cuenta del error cuando llegué al aeropuerto.', options: ['I left my passport at the hotel and only realized the mistake when I got to the airport.','I left my passport at the hotel and became upset at the airport.','I realized I needed a passport before booking the hotel.','I lost my passport at the airport, not the hotel.'], correct: 0, hint: '<em>Darse cuenta de</em> = to realize/find out — not a change of state, a discovery. (¡Ojo! <em>realizar</em> ≠ "to realize.")' }
+  { audio: 'Mi hermano se puso muy nervioso antes de volar.', recording: 'audio/elevenlabs-quiz-13.m4a', options: ['He got very nervous before flying (sudden, effortless reaction).','He became a pilot before flying.','He realized he was nervous before flying.','He got sick before flying.'], correct: 0, hint: '<em>Ponerse</em> + adjetivo = a sudden, effortless emotional or physical reaction.' },
+  { audio: 'Se puso enfermo después de trasnochar demasiado.', recording: 'audio/elevenlabs-quiz-14.m4a', options: ['He got sick after staying up too late (sudden physical reaction).','He became a doctor after studying medicine.','He realized he was sick.','He turned pale after the flight.'], correct: 0, hint: 'Ejemplo directo del Study Plan: <em>ponerse</em> para un cambio físico repentino.' },
+  { audio: 'Mi perro se vuelve loco con el olor a comida.', recording: 'audio/elevenlabs-quiz-15.m4a', options: ['My dog goes crazy over the smell of food (involuntary transformation).','My dog becomes a chef when he smells food.','My dog realizes there is food nearby.','My dog gets nervous around food.'], correct: 0, hint: '<em>Volverse</em> = a sudden, extreme, involuntary transformation — does not have to be a person.' },
+  { audio: 'Llegó a ser muy famoso en su tiempo.', recording: 'audio/elevenlabs-quiz-16.m4a', options: ['He became very famous in his time (long-term, through effort).','He got famous overnight, by surprise.','He realized he was famous.','He turned pale when he became famous.'], correct: 0, hint: '<em>Llegar a ser</em> = a long-term change that takes effort — usually described as a completed past action.' },
+  { audio: 'Pasó a ser el heredero de toda la fortuna.', recording: 'audio/elevenlabs-quiz-17.m4a', options: ['He became the heir to the entire fortune (long-term, gradual outcome).','He realized he was the heir.','He suddenly panicked about the fortune.','He gave away his fortune.'], correct: 0, hint: '<em>Pasar a ser</em> is a synonym of <em>llegar a ser</em> / <em>hacerse</em> — long-term change, usually completed.' },
+  { audio: 'Dejé mi pasaporte en el hotel y solo me di cuenta del error cuando llegué al aeropuerto.', recording: 'audio/elevenlabs-quiz-18.m4a', options: ['I left my passport at the hotel and only realized the mistake when I got to the airport.','I left my passport at the hotel and became upset at the airport.','I realized I needed a passport before booking the hotel.','I lost my passport at the airport, not the hotel.'], correct: 0, hint: '<em>Darse cuenta de</em> = to realize/find out — not a change of state, a discovery. (¡Ojo! <em>realizar</em> ≠ "to realize.")' }
 ];
 
 buildExercise({ questions: viajeQuestions, playId:'viajePlay', optionsId:'viajeOptions', feedbackId:'viajeFeedback', nextId:'viajeNext', counterId:'viajeCounter', progressId:'viajeProgress', doneId:'viajeDone', scoreId:'viajeScore', resetId:'viajeReset', getAudio: q => q.audio, getCorrectIndex: q => q.correct });

@@ -311,7 +311,7 @@
       <div class="done-message" id="indefDone"><h4>¡Excelente!</h4><div class="score" id="indefScore"></div><p>Nadie te va a confundir con un doble negativo ahora.</p><button class="next-btn" id="indefReset">Empezar otra vez</button></div>
     </div>
   </div>
-  <p class="voice-notice">ⓘ If you don't hear anything, try Chrome, Edge, or Safari — these usually include Spanish TTS out of the box.</p>
+  <p class="voice-notice">ElevenLabs recordings; browser voice for a few remaining prompts.</p>
 </section>
 </main>
 
@@ -321,6 +321,7 @@
 </footer>
 
 
+<script src="../assets/recorded-speech.js"></script>
 <script>
 // ---------- Theme toggle ----------
 const themeToggle = document.getElementById('themeToggle');
@@ -337,7 +338,7 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
     document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === `panel-${btn.dataset.tab}`));
-    window.speechSynthesis && window.speechSynthesis.cancel();
+    recordedSpeech.stop();
   });
 });
 document.querySelectorAll('.panel').forEach(panel => {
@@ -345,7 +346,7 @@ document.querySelectorAll('.panel').forEach(panel => {
     pill.addEventListener('click', () => {
       panel.querySelectorAll('.pill').forEach(p => p.classList.toggle('active', p === pill));
       panel.querySelectorAll('.sub-panel').forEach(sp => sp.classList.toggle('active', sp.id === `sub-${pill.dataset.sub}`));
-      window.speechSynthesis && window.speechSynthesis.cancel();
+      recordedSpeech.stop();
     });
   });
 });
@@ -459,30 +460,6 @@ practiceBlock.addEventListener('click', e => {
 });
 
 // ---------- TTS setup ----------
-let spanishVoice = null;
-function pickSpanishVoice() {
-  const voices = window.speechSynthesis.getVoices();
-  for (const lang of ['es-MX','es-US','es-419','es-CO','es-AR','es-ES','es']) {
-    const v = voices.find(v => v.lang === lang || v.lang.toLowerCase().startsWith(lang.toLowerCase()));
-    if (v) return v;
-  }
-  return voices.find(v => v.lang.toLowerCase().startsWith('es')) || null;
-}
-if ('speechSynthesis' in window) {
-  spanishVoice = pickSpanishVoice();
-  window.speechSynthesis.onvoiceschanged = () => { spanishVoice = pickSpanishVoice(); };
-}
-function speak(text, btn) {
-  if (!('speechSynthesis' in window)) return;
-  window.speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = 'es-MX'; u.rate = 0.88; u.pitch = 1;
-  if (spanishVoice) u.voice = spanishVoice;
-  if (btn) { btn.classList.add('speaking'); u.onend = u.onerror = () => btn.classList.remove('speaking'); }
-  window.speechSynthesis.speak(u);
-}
-
-// ---------- Exercise factory ----------
 function buildExercise(config) {
   let idx = 0, score = 0, answered = false;
   const playBtn    = document.getElementById(config.playId);
@@ -508,7 +485,7 @@ function buildExercise(config) {
       b.addEventListener('click', () => handleAnswer(i, b));
       optionsEl.appendChild(b);
     });
-    setTimeout(() => speak(config.getAudio(q), playBtn), 250);
+
   }
   function handleAnswer(selected, btn) {
     if (answered) return;
@@ -522,8 +499,25 @@ function buildExercise(config) {
     else { btn.classList.add('incorrect'); feedbackEl.className = 'feedback incorrect show'; feedbackEl.innerHTML = `The answer is <strong>${q.options[ci]}</strong>. ${q.hint||''}`; }
     nextBtn.disabled = false;
   }
-  playBtn.addEventListener('click', () => speak(config.getAudio(config.questions[idx]), playBtn));
-  nextBtn.addEventListener('click', () => { idx++; idx >= config.questions.length ? finish() : render(); });
+  const audioStatus = document.createElement('p');
+  audioStatus.setAttribute('role', 'status');
+  playBtn.after(audioStatus);
+  const playCurrent = () => {
+    const question = config.questions[idx];
+    if (["audio/elevenlabs-quiz-01.m4a", "audio/elevenlabs-quiz-02.m4a", "audio/elevenlabs-quiz-03.m4a", "audio/elevenlabs-quiz-04.m4a", "audio/elevenlabs-quiz-05.m4a", "audio/elevenlabs-quiz-06.m4a"].includes(question.recording)) recordedSpeech.playFallback(config.getAudio(question), playBtn, audioStatus);
+    else recordedSpeech.play(question.recording, playBtn, audioStatus);
+  };
+  playBtn.addEventListener('click', playCurrent);
+  nextBtn.addEventListener('click', () => {
+    recordedSpeech.stop();
+    audioStatus.textContent = '';
+    idx++;
+    if (idx >= config.questions.length) finish();
+    else {
+      render();
+      playCurrent();
+    }
+  });
   function finish() {
     progressEl.style.width = '100%';
     root.querySelectorAll('.listen-head,.progress-bar,.play-btn,.listen-options,.feedback,.next-btn').forEach(el => el.style.display='none');
@@ -531,6 +525,8 @@ function buildExercise(config) {
     scoreEl.textContent = `${score} / ${config.questions.length}`;
   }
   resetBtn.addEventListener('click', () => {
+    recordedSpeech.stop();
+    audioStatus.textContent = '';
     idx = 0; score = 0; answered = false;
     doneEl.classList.remove('show');
     root.querySelectorAll('.listen-head,.progress-bar,.play-btn,.listen-options,.feedback,.next-btn').forEach(el => el.style.display='');
@@ -542,12 +538,12 @@ function buildExercise(config) {
 
 // Exercise 1: Adivina la palabra
 const adivinaQuestions = [
-  { audio: 'Son lugares específicos en la red donde puedes encontrar información.', options: ['los sitios web', 'la pantalla táctil', 'el documental', 'la aplicación'], correct: 0, hint: '<em>Los sitios web</em> = websites, specific places on the internet.' },
-  { audio: 'Este aparato nos permite leer textos como novelas y cuentos en formato electrónico.', options: ['el libro electrónico', 'la tableta', 'el MP3', 'el portátil'], correct: 0, hint: '<em>El libro electrónico</em> = ebook — a device for reading digital text.' },
-  { audio: 'Lo utilizas cuando quieres escuchar música individualmente sin molestar a otras personas.', options: ['el MP3', 'el televisor', 'el canal', 'la radio'], correct: 0, hint: '<em>El MP3</em> = MP3 player, for personal listening.' },
-  { audio: 'Es un computador que puedes transportar fácilmente porque es pequeño y liviano.', options: ['el portátil', 'el televisor', 'el documental', 'la clasificación'], correct: 0, hint: '<em>El portátil</em> = laptop, literally "the portable one."' },
-  { audio: 'Es un programa de televisión o radio sobre los eventos del día.', options: ['el noticiero', 'la telenovela', 'el documental', 'los dibujos animados'], correct: 0, hint: '<em>El noticiero</em> = the news program.' },
-  { audio: 'Es el tipo de pantalla popular en los teléfonos y las tabletas de hoy en día.', options: ['la pantalla táctil', 'el navegador', 'la aplicación', 'la red social'], correct: 0, hint: '<em>La pantalla táctil</em> = touch screen.' }
+  { audio: 'Son lugares específicos en la red donde puedes encontrar información.', recording: 'audio/elevenlabs-quiz-01.m4a', options: ['los sitios web', 'la pantalla táctil', 'el documental', 'la aplicación'], correct: 0, hint: '<em>Los sitios web</em> = websites, specific places on the internet.' },
+  { audio: 'Este aparato nos permite leer textos como novelas y cuentos en formato electrónico.', recording: 'audio/elevenlabs-quiz-02.m4a', options: ['el libro electrónico', 'la tableta', 'el MP3', 'el portátil'], correct: 0, hint: '<em>El libro electrónico</em> = ebook — a device for reading digital text.' },
+  { audio: 'Lo utilizas cuando quieres escuchar música individualmente sin molestar a otras personas.', recording: 'audio/elevenlabs-quiz-03.m4a', options: ['el MP3', 'el televisor', 'el canal', 'la radio'], correct: 0, hint: '<em>El MP3</em> = MP3 player, for personal listening.' },
+  { audio: 'Es un computador que puedes transportar fácilmente porque es pequeño y liviano.', recording: 'audio/elevenlabs-quiz-04.m4a', options: ['el portátil', 'el televisor', 'el documental', 'la clasificación'], correct: 0, hint: '<em>El portátil</em> = laptop, literally "the portable one."' },
+  { audio: 'Es un programa de televisión o radio sobre los eventos del día.', recording: 'audio/elevenlabs-quiz-05.m4a', options: ['el noticiero', 'la telenovela', 'el documental', 'los dibujos animados'], correct: 0, hint: '<em>El noticiero</em> = the news program.' },
+  { audio: 'Es el tipo de pantalla popular en los teléfonos y las tabletas de hoy en día.', recording: 'audio/elevenlabs-quiz-06.m4a', options: ['la pantalla táctil', 'el navegador', 'la aplicación', 'la red social'], correct: 0, hint: '<em>La pantalla táctil</em> = touch screen.' }
 ];
 buildExercise({
   questions: adivinaQuestions,
@@ -559,12 +555,12 @@ buildExercise({
 
 // Exercise 2: ¿Quién habla?
 const personaQuestions = [
-  { audio: 'Yo chateaba por internet mientras mi hermano montaba en bicicleta.', options: ['yo', 'tú', 'nosotros', 'ellos'], correct: 0, hint: '<em>Chateaba</em> ends in -aba: first-person singular (yo).' },
-  { audio: 'Nosotros jugábamos videojuegos todos los fines de semana.', options: ['yo', 'nosotros', 'ella', 'ustedes'], correct: 1, hint: '<em>Jugábamos</em> — the accented -ábamos ending is unique to nosotros.' },
-  { audio: 'Ella siempre veía telenovelas por la tarde.', options: ['yo', 'tú', 'ella', 'ellos'], correct: 2, hint: '<em>Veía</em> could be yo or ella — the pronoun in the sentence tells you it\'s ella.' },
-  { audio: 'Tú ibas al cine todos los sábados.', options: ['yo', 'tú', 'nosotros', 'ellos'], correct: 1, hint: '<em>Ibas</em> ends in -as: the tú form of ir.' },
-  { audio: 'Mis padres eran muy estrictos con la tecnología.', options: ['yo', 'tú', 'mis padres', 'mi hermana'], correct: 2, hint: '<em>Eran</em> is the plural ellos/ellas form of ser.' },
-  { audio: 'Yo no tenía ni computadora ni tableta.', options: ['yo', 'tú', 'nosotros', 'ellos'], correct: 0, hint: '<em>Tenía</em> — first-person singular, confirmed by the pronoun yo.' }
+  { audio: 'Yo chateaba por internet mientras mi hermano montaba en bicicleta.', recording: 'audio/elevenlabs-quiz-07.m4a', options: ['yo', 'tú', 'nosotros', 'ellos'], correct: 0, hint: '<em>Chateaba</em> ends in -aba: first-person singular (yo).' },
+  { audio: 'Nosotros jugábamos videojuegos todos los fines de semana.', recording: 'audio/elevenlabs-quiz-08.m4a', options: ['yo', 'nosotros', 'ella', 'ustedes'], correct: 1, hint: '<em>Jugábamos</em> — the accented -ábamos ending is unique to nosotros.' },
+  { audio: 'Ella siempre veía telenovelas por la tarde.', recording: 'audio/elevenlabs-quiz-09.m4a', options: ['yo', 'tú', 'ella', 'ellos'], correct: 2, hint: '<em>Veía</em> could be yo or ella — the pronoun in the sentence tells you it\'s ella.' },
+  { audio: 'Tú ibas al cine todos los sábados.', recording: 'audio/elevenlabs-quiz-10.m4a', options: ['yo', 'tú', 'nosotros', 'ellos'], correct: 1, hint: '<em>Ibas</em> ends in -as: the tú form of ir.' },
+  { audio: 'Mis padres eran muy estrictos con la tecnología.', recording: 'audio/elevenlabs-quiz-11.m4a', options: ['yo', 'tú', 'mis padres', 'mi hermana'], correct: 2, hint: '<em>Eran</em> is the plural ellos/ellas form of ser.' },
+  { audio: 'Yo no tenía ni computadora ni tableta.', recording: 'audio/elevenlabs-quiz-12.m4a', options: ['yo', 'tú', 'nosotros', 'ellos'], correct: 0, hint: '<em>Tenía</em> — first-person singular, confirmed by the pronoun yo.' }
 ];
 buildExercise({
   questions: personaQuestions,
@@ -576,12 +572,12 @@ buildExercise({
 
 // Exercise 3: Indefinidas y negativas
 const indefQuestions = [
-  { audio: 'Nadie tiene un MP3 en la clase.', options: ['No one has an MP3 in class.', 'Someone has an MP3 in class.', 'Everyone has an MP3 in class.', 'Anyone has an MP3 in class.'], correct: 0, hint: '<em>Nadie</em> = no one.' },
-  { audio: 'No tengo ningún libro electrónico.', options: ["I don't have any ebook.", 'I have several ebooks.', 'I always read ebooks.', 'Someone has my ebook.'], correct: 0, hint: '<em>No…ningún</em> = don\'t have any.' },
-  { audio: 'Mi abuelo nunca usaba una tableta.', options: ['My grandfather never used a tablet.', 'My grandfather always used a tablet.', 'My grandfather sometimes used a tablet.', 'My grandfather bought a tablet.'], correct: 0, hint: '<em>Nunca</em> = never.' },
-  { audio: 'Yo no juego videojuegos, y mi hermano tampoco.', options: ["My brother doesn't either.", 'My brother does too.', 'My brother never plays alone.', 'My brother plays something else.'], correct: 0, hint: '<em>Tampoco</em> agrees with a negative statement — "me neither."' },
-  { audio: '¿Tienes algo interesante en tu móvil?', options: ['Do you have something interesting on your phone?', 'Do you have anything at all on your phone?', 'You have nothing interesting on your phone.', 'I have something interesting on my phone.'], correct: 0, hint: '<em>Algo</em> = something.' },
-  { audio: 'No tengo ni computadora ni tableta.', options: ['I have neither a computer nor a tablet.', 'I have a computer but no tablet.', 'I have both a computer and a tablet.', 'I have a computer or a tablet.'], correct: 0, hint: '<em>Ni…ni</em> = neither…nor.' }
+  { audio: 'Nadie tiene un MP3 en la clase.', recording: 'audio/elevenlabs-quiz-13.m4a', options: ['No one has an MP3 in class.', 'Someone has an MP3 in class.', 'Everyone has an MP3 in class.', 'Anyone has an MP3 in class.'], correct: 0, hint: '<em>Nadie</em> = no one.' },
+  { audio: 'No tengo ningún libro electrónico.', recording: 'audio/elevenlabs-quiz-14.m4a', options: ["I don't have any ebook.", 'I have several ebooks.', 'I always read ebooks.', 'Someone has my ebook.'], correct: 0, hint: '<em>No…ningún</em> = don\'t have any.' },
+  { audio: 'Mi abuelo nunca usaba una tableta.', recording: 'audio/elevenlabs-quiz-15.m4a', options: ['My grandfather never used a tablet.', 'My grandfather always used a tablet.', 'My grandfather sometimes used a tablet.', 'My grandfather bought a tablet.'], correct: 0, hint: '<em>Nunca</em> = never.' },
+  { audio: 'Yo no juego videojuegos, y mi hermano tampoco.', recording: 'audio/elevenlabs-quiz-16.m4a', options: ["My brother doesn't either.", 'My brother does too.', 'My brother never plays alone.', 'My brother plays something else.'], correct: 0, hint: '<em>Tampoco</em> agrees with a negative statement — "me neither."' },
+  { audio: '¿Tienes algo interesante en tu móvil?', recording: 'audio/elevenlabs-quiz-17.m4a', options: ['Do you have something interesting on your phone?', 'Do you have anything at all on your phone?', 'You have nothing interesting on your phone.', 'I have something interesting on my phone.'], correct: 0, hint: '<em>Algo</em> = something.' },
+  { audio: 'No tengo ni computadora ni tableta.', recording: 'audio/elevenlabs-quiz-18.m4a', options: ['I have neither a computer nor a tablet.', 'I have a computer but no tablet.', 'I have both a computer and a tablet.', 'I have a computer or a tablet.'], correct: 0, hint: '<em>Ni…ni</em> = neither…nor.' }
 ];
 buildExercise({
   questions: indefQuestions,

@@ -346,7 +346,7 @@
       <div class="done-message" id="comproDone"><h4>Excellent!</h4><div class="score" id="comproScore"></div><p>You can now distinguish and order combined direct and indirect object pronouns.</p><button class="next-btn" id="comproReset">Start over</button></div>
     </div>
   </div>
-  <p class="voice-notice">ⓘ If you don't hear anything, try Chrome, Edge, or Safari — these usually include Spanish (español) voices built in.</p>
+  <p class="voice-notice">ElevenLabs recordings; browser voice for a few remaining prompts.</p>
 </section>
 </main>
 
@@ -356,6 +356,7 @@
 </footer>
 
 
+<script src="../assets/recorded-speech.js"></script>
 <script>
 // ===== Theme toggle =====
 const themeToggle = document.getElementById('themeToggle');
@@ -372,7 +373,7 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
     document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === `panel-${btn.dataset.tab}`));
-    window.speechSynthesis && window.speechSynthesis.cancel();
+    recordedSpeech.stop();
   });
 });
 document.querySelectorAll('.panel').forEach(panel => {
@@ -380,7 +381,7 @@ document.querySelectorAll('.panel').forEach(panel => {
     pill.addEventListener('click', () => {
       panel.querySelectorAll('.pill').forEach(p => p.classList.toggle('active', p === pill));
       panel.querySelectorAll('.sub-panel').forEach(sp => sp.classList.toggle('active', sp.id === `sub-${pill.dataset.sub}`));
-      window.speechSynthesis && window.speechSynthesis.cancel();
+      recordedSpeech.stop();
     });
   });
 });
@@ -474,30 +475,6 @@ practiceBlock.addEventListener('click', e => {
   fb.innerHTML = oi === q.correct ? `✓ ${q.explain}` : `The answer is <strong>${q.options[q.correct]}</strong>. ${q.explain}`;
 });
 
-// ===== TTS setup =====
-let spanishVoice = null;
-function pickSpanishVoice() {
-  const voices = window.speechSynthesis.getVoices();
-  for (const lang of ['es-MX','es-US','es-419','es-CO','es-AR','es-ES','es']) {
-    const v = voices.find(v => v.lang === lang || v.lang.toLowerCase().startsWith(lang.toLowerCase()));
-    if (v) return v;
-  }
-  return voices.find(v => v.lang.toLowerCase().startsWith('es')) || null;
-}
-if ('speechSynthesis' in window) {
-  spanishVoice = pickSpanishVoice();
-  window.speechSynthesis.onvoiceschanged = () => { spanishVoice = pickSpanishVoice(); };
-}
-function speak(text, btn) {
-  if (!('speechSynthesis' in window)) return;
-  window.speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = 'es-MX'; u.rate = 0.88; u.pitch = 1;
-  if (spanishVoice) u.voice = spanishVoice;
-  if (btn) { btn.classList.add('speaking'); u.onend = u.onerror = () => btn.classList.remove('speaking'); }
-  window.speechSynthesis.speak(u);
-}
-
 // ===== buildExercise factory =====
 function buildExercise(config) {
   let idx = 0, score = 0, answered = false;
@@ -524,7 +501,7 @@ function buildExercise(config) {
       b.addEventListener('click', () => handleAnswer(i, b));
       optionsEl.appendChild(b);
     });
-    setTimeout(() => speak(config.getAudio(q), playBtn), 250);
+
   }
   function handleAnswer(selected, btn) {
     if (answered) return;
@@ -538,8 +515,25 @@ function buildExercise(config) {
     else { btn.classList.add('incorrect'); feedbackEl.className = 'feedback incorrect show'; feedbackEl.innerHTML = `The answer is <strong>${q.options[ci]}</strong>. ${q.hint||''}`; }
     nextBtn.disabled = false;
   }
-  playBtn.addEventListener('click', () => speak(config.getAudio(config.questions[idx]), playBtn));
-  nextBtn.addEventListener('click', () => { idx++; idx >= config.questions.length ? finish() : render(); });
+  const audioStatus = document.createElement('p');
+  audioStatus.setAttribute('role', 'status');
+  playBtn.after(audioStatus);
+  const playCurrent = () => {
+    const question = config.questions[idx];
+    if (["audio/elevenlabs-quiz-13.m4a", "audio/elevenlabs-quiz-14.m4a", "audio/elevenlabs-quiz-15.m4a", "audio/elevenlabs-quiz-16.m4a", "audio/elevenlabs-quiz-17.m4a", "audio/elevenlabs-quiz-18.m4a"].includes(question.recording)) recordedSpeech.playFallback(config.getAudio(question), playBtn, audioStatus);
+    else recordedSpeech.play(question.recording, playBtn, audioStatus);
+  };
+  playBtn.addEventListener('click', playCurrent);
+  nextBtn.addEventListener('click', () => {
+    recordedSpeech.stop();
+    audioStatus.textContent = '';
+    idx++;
+    if (idx >= config.questions.length) finish();
+    else {
+      render();
+      playCurrent();
+    }
+  });
   function finish() {
     progressEl.style.width = '100%';
     root.querySelectorAll('.listen-head,.progress-bar,.play-btn,.listen-options,.feedback,.next-btn').forEach(el => el.style.display='none');
@@ -547,6 +541,8 @@ function buildExercise(config) {
     scoreEl.textContent = `${score} / ${config.questions.length}`;
   }
   resetBtn.addEventListener('click', () => {
+    recordedSpeech.stop();
+    audioStatus.textContent = '';
     idx = 0; score = 0; answered = false;
     doneEl.classList.remove('show');
     root.querySelectorAll('.listen-head,.progress-bar,.play-btn,.listen-options,.feedback,.next-btn').forEach(el => el.style.display='');
@@ -558,28 +554,28 @@ function buildExercise(config) {
 
 // ===== Listening data =====
 const hotelQuestions = [
-  { audio: 'Voy a alojarme en un hotel cerca de la playa.', options: ["I'm going to stay at a hotel near the beach.","I'm going to reserve a room near the beach.","I'm going to work at a hotel near the beach.","I'm going to visit a hotel near the beach."], correct: 0, hint: '<em>Alojarse</em> = to stay at a hotel.' },
-  { audio: 'El botones subió mi equipaje al tercer piso.', options: ['The bellhop brought my luggage up to the third floor.','The guest carried his own luggage up.','The concierge called a taxi to the airport.','The receptionist checked me in on the third floor.'], correct: 0, hint: '<em>El botones</em> = the bellhop; <em>subir el equipaje</em> = to bring the luggage up.' },
-  { audio: 'Necesito la contraseña del wifi para conectar mi teléfono.', options: ['I need the wifi password to connect my phone.','I need the key card to open my room.','I need to pay the bill before leaving.','I need a taxi to go to the airport.'], correct: 0, hint: '<em>La contraseña del wifi</em> = the wifi password.' },
-  { audio: '¿A qué hora es la hora de salida del hotel?', options: ['What time is the check-out time?','What time is the check-in time?','What time does the pool open?','What time does room service arrive?'], correct: 0, hint: '<em>La hora de salida</em> = check-out time.' },
-  { audio: 'El conserje nos recomendó un restaurante muy bueno cerca del hotel.', options: ['The concierge recommended a good restaurant near the hotel.','The bellhop carried our bags to a restaurant.','The receptionist called a taxi to a restaurant.','The guest asked for room service.'], correct: 0, hint: '<em>El conserje</em> = the concierge, who gives recommendations.' },
-  { audio: 'Preferimos una habitación doble con baño privado.', options: ['We prefer a double room with a private bathroom.','We prefer a single room with a shared bathroom.','We prefer a triple room with a pool view.','We prefer to pay with a credit card.'], correct: 0, hint: '<em>La habitación doble</em> = double room; <em>el baño privado</em> = private bathroom.' }
+  { audio: 'Voy a alojarme en un hotel cerca de la playa.', recording: 'audio/elevenlabs-quiz-01.m4a', options: ["I'm going to stay at a hotel near the beach.","I'm going to reserve a room near the beach.","I'm going to work at a hotel near the beach.","I'm going to visit a hotel near the beach."], correct: 0, hint: '<em>Alojarse</em> = to stay at a hotel.' },
+  { audio: 'El botones subió mi equipaje al tercer piso.', recording: 'audio/elevenlabs-quiz-02.m4a', options: ['The bellhop brought my luggage up to the third floor.','The guest carried his own luggage up.','The concierge called a taxi to the airport.','The receptionist checked me in on the third floor.'], correct: 0, hint: '<em>El botones</em> = the bellhop; <em>subir el equipaje</em> = to bring the luggage up.' },
+  { audio: 'Necesito la contraseña del wifi para conectar mi teléfono.', recording: 'audio/elevenlabs-quiz-03.m4a', options: ['I need the wifi password to connect my phone.','I need the key card to open my room.','I need to pay the bill before leaving.','I need a taxi to go to the airport.'], correct: 0, hint: '<em>La contraseña del wifi</em> = the wifi password.' },
+  { audio: '¿A qué hora es la hora de salida del hotel?', recording: 'audio/elevenlabs-quiz-04.m4a', options: ['What time is the check-out time?','What time is the check-in time?','What time does the pool open?','What time does room service arrive?'], correct: 0, hint: '<em>La hora de salida</em> = check-out time.' },
+  { audio: 'El conserje nos recomendó un restaurante muy bueno cerca del hotel.', recording: 'audio/elevenlabs-quiz-05.m4a', options: ['The concierge recommended a good restaurant near the hotel.','The bellhop carried our bags to a restaurant.','The receptionist called a taxi to a restaurant.','The guest asked for room service.'], correct: 0, hint: '<em>El conserje</em> = the concierge, who gives recommendations.' },
+  { audio: 'Preferimos una habitación doble con baño privado.', recording: 'audio/elevenlabs-quiz-06.m4a', options: ['We prefer a double room with a private bathroom.','We prefer a single room with a shared bathroom.','We prefer a triple room with a pool view.','We prefer to pay with a credit card.'], correct: 0, hint: '<em>La habitación doble</em> = double room; <em>el baño privado</em> = private bathroom.' }
 ];
 const objetoQuestions = [
-  { audio: 'El recepcionista le explicó las reglas del hotel al huésped.', options: ['The receptionist explained the rules to the guest.','The receptionist explained the rules to himself.','The guest explained the rules to the receptionist.','The bellhop explained the rules to the guest.'], correct: 0, hint: '<em>Le</em> refers to <em>al huésped</em> (the guest) — the indirect object of <em>explicar</em>.' },
-  { audio: 'A mí me encanta este hotel boutique.', options: ['I love this boutique hotel.','I hate this boutique hotel.','He loves this boutique hotel.','We love this boutique hotel.'], correct: 0, hint: '<em>Encantar</em> works like <em>gustar</em>: <em>me</em> = to me.' },
-  { audio: 'A los turistas les falta tiempo para ver todo el pueblo.', options: ['The tourists are lacking time to see the whole town.','The tourists have plenty of time.','The guide is lacking time.','The tourists forgot their luggage.'], correct: 0, hint: '<em>Faltar</em> = to be lacking to someone; <em>les</em> = to the tourists.' },
-  { audio: '¿Te molesta el ruido de la piscina?', options: ['Does the pool noise bother you?','Do you like the pool noise?','Does the pool noise bother them?','Are you bothered by the elevator?'], correct: 0, hint: '<em>Molestar</em> + <em>te</em> = to bother you.' },
-  { audio: 'Al conserje le importa mucho la satisfacción de los huéspedes.', options: ['Guest satisfaction matters a lot to the concierge.','The concierge doesn’t care about guest satisfaction.','Guest satisfaction matters to the bellhop.','The guests care about the concierge.'], correct: 0, hint: '<em>Importarle a alguien</em> = to matter to someone; <em>le</em> = to the concierge.' },
-  { audio: 'Nos dolió pagar tanto por una habitación tan pequeña.', options: ['It pained us to pay so much for such a small room.','It pleased us to pay so much.','It surprised the receptionist.','It bothered the bellhop.'], correct: 0, hint: '<em>Doler</em> + <em>nos</em> = it pained/hurt us.' }
+  { audio: 'El recepcionista le explicó las reglas del hotel al huésped.', recording: 'audio/elevenlabs-quiz-07.m4a', options: ['The receptionist explained the rules to the guest.','The receptionist explained the rules to himself.','The guest explained the rules to the receptionist.','The bellhop explained the rules to the guest.'], correct: 0, hint: '<em>Le</em> refers to <em>al huésped</em> (the guest) — the indirect object of <em>explicar</em>.' },
+  { audio: 'A mí me encanta este hotel boutique.', recording: 'audio/elevenlabs-quiz-08.m4a', options: ['I love this boutique hotel.','I hate this boutique hotel.','He loves this boutique hotel.','We love this boutique hotel.'], correct: 0, hint: '<em>Encantar</em> works like <em>gustar</em>: <em>me</em> = to me.' },
+  { audio: 'A los turistas les falta tiempo para ver todo el pueblo.', recording: 'audio/elevenlabs-quiz-09.m4a', options: ['The tourists are lacking time to see the whole town.','The tourists have plenty of time.','The guide is lacking time.','The tourists forgot their luggage.'], correct: 0, hint: '<em>Faltar</em> = to be lacking to someone; <em>les</em> = to the tourists.' },
+  { audio: '¿Te molesta el ruido de la piscina?', recording: 'audio/elevenlabs-quiz-10.m4a', options: ['Does the pool noise bother you?','Do you like the pool noise?','Does the pool noise bother them?','Are you bothered by the elevator?'], correct: 0, hint: '<em>Molestar</em> + <em>te</em> = to bother you.' },
+  { audio: 'Al conserje le importa mucho la satisfacción de los huéspedes.', recording: 'audio/elevenlabs-quiz-11.m4a', options: ['Guest satisfaction matters a lot to the concierge.','The concierge doesn’t care about guest satisfaction.','Guest satisfaction matters to the bellhop.','The guests care about the concierge.'], correct: 0, hint: '<em>Importarle a alguien</em> = to matter to someone; <em>le</em> = to the concierge.' },
+  { audio: 'Nos dolió pagar tanto por una habitación tan pequeña.', recording: 'audio/elevenlabs-quiz-12.m4a', options: ['It pained us to pay so much for such a small room.','It pleased us to pay so much.','It surprised the receptionist.','It bothered the bellhop.'], correct: 0, hint: '<em>Doler</em> + <em>nos</em> = it pained/hurt us.' }
 ];
 const comproQuestions = [
-  { audio: '¿El pasaporte? Ya te lo di ayer.', options: ['I already gave it to you yesterday.','I already gave it to him yesterday.','You already gave it to me yesterday.','They already gave it to us yesterday.'], correct: 0, hint: '<em>Te lo</em> = to you, it (el pasaporte).' },
-  { audio: '¿Los boletos? Se los mandamos por correo electrónico.', options: ['We sent them to him/her/them by email.','We sent them to you by email.','We sent them to ourselves by email.','You sent them to us by email.'], correct: 0, hint: '<em>Se los</em> replaces <em>le/les los</em> — to him, her, or them.' },
-  { audio: '¿La llave de la habitación? El botones nos la trajo enseguida.', options: ['The bellhop brought it to us right away.','The bellhop brought it to himself.','We brought it to the bellhop.','The guest brought it to the bellhop.'], correct: 0, hint: '<em>Nos la</em> = to us, it (la llave).' },
-  { audio: '¿Mi maleta? El conserje va a subírmela.', options: ['The concierge is going to bring it up to me.','The concierge is going to bring it up to himself.','I am going to bring it up to the concierge.','The bellhop is going to bring it up to them.'], correct: 0, hint: '<em>Subírmela</em> = subir + me + la, attached to the infinitive.' },
-  { audio: '¿Las toallas? Se las pedí a la recepcionista.', options: ['I asked her for them.','She asked me for them.','I asked them for her.','They asked me for them.'], correct: 0, hint: '<em>Se las</em> = to her, the towels (<em>las toallas</em>) — <em>se</em> replaces <em>le</em> before <em>las</em>.' },
-  { audio: '¿El recibo? Aquí está, te lo doy ahora mismo.', options: ['Here it is, I’m giving it to you right now.','Here it is, I’m giving it to him right now.','Here it is, you’re giving it to me right now.','Here it is, we’re giving it to them right now.'], correct: 0, hint: '<em>Te lo doy</em> = I give it to you.' }
+  { audio: '¿El pasaporte? Ya te lo di ayer.', recording: 'audio/elevenlabs-quiz-13.m4a', options: ['I already gave it to you yesterday.','I already gave it to him yesterday.','You already gave it to me yesterday.','They already gave it to us yesterday.'], correct: 0, hint: '<em>Te lo</em> = to you, it (el pasaporte).' },
+  { audio: '¿Los boletos? Se los mandamos por correo electrónico.', recording: 'audio/elevenlabs-quiz-14.m4a', options: ['We sent them to him/her/them by email.','We sent them to you by email.','We sent them to ourselves by email.','You sent them to us by email.'], correct: 0, hint: '<em>Se los</em> replaces <em>le/les los</em> — to him, her, or them.' },
+  { audio: '¿La llave de la habitación? El botones nos la trajo enseguida.', recording: 'audio/elevenlabs-quiz-15.m4a', options: ['The bellhop brought it to us right away.','The bellhop brought it to himself.','We brought it to the bellhop.','The guest brought it to the bellhop.'], correct: 0, hint: '<em>Nos la</em> = to us, it (la llave).' },
+  { audio: '¿Mi maleta? El conserje va a subírmela.', recording: 'audio/elevenlabs-quiz-16.m4a', options: ['The concierge is going to bring it up to me.','The concierge is going to bring it up to himself.','I am going to bring it up to the concierge.','The bellhop is going to bring it up to them.'], correct: 0, hint: '<em>Subírmela</em> = subir + me + la, attached to the infinitive.' },
+  { audio: '¿Las toallas? Se las pedí a la recepcionista.', recording: 'audio/elevenlabs-quiz-17.m4a', options: ['I asked her for them.','She asked me for them.','I asked them for her.','They asked me for them.'], correct: 0, hint: '<em>Se las</em> = to her, the towels (<em>las toallas</em>) — <em>se</em> replaces <em>le</em> before <em>las</em>.' },
+  { audio: '¿El recibo? Aquí está, te lo doy ahora mismo.', recording: 'audio/elevenlabs-quiz-18.m4a', options: ['Here it is, I’m giving it to you right now.','Here it is, I’m giving it to him right now.','Here it is, you’re giving it to me right now.','Here it is, we’re giving it to them right now.'], correct: 0, hint: '<em>Te lo doy</em> = I give it to you.' }
 ];
 
 buildExercise({ questions: hotelQuestions, playId:'hotelPlay', optionsId:'hotelOptions', feedbackId:'hotelFeedback', nextId:'hotelNext', counterId:'hotelCounter', progressId:'hotelProgress', doneId:'hotelDone', scoreId:'hotelScore', resetId:'hotelReset', getAudio: q => q.audio, getCorrectIndex: q => q.correct });
